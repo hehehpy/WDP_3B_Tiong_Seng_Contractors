@@ -6,7 +6,7 @@
 |---|---|
 | Project | Project 3B – Automated Delivery Order Verification and Progress Claim Reconciliation |
 | Company | Tiong Seng Contractors |
-| Feature Owner | Peh Yee (Member 2) |
+| Feature Owner | Ng Peh Yee (Member 2) |
 | Primary User | Site Staff |
 
 ### 1.1 Business Problem
@@ -28,6 +28,18 @@ Site staff can review and correct extracted information, manage delivery order d
 - Identify duplicate deliveries and PO mismatches early.
 - Improve delivery record traceability through status tracking.
 - Support accurate verification and progress claim reconciliation.
+
+### 1.4 Scope and success measures
+
+Member 2's workflow ends when a delivery order reaches **Pending Verification** or is held under **Needs Review**. A suggested purchase order match helps Site Staff check the delivery. The Quantity Surveyor makes the verification decision in Member 3's module. Member 4 uses only verified deliveries in monthly reconciliation.
+
+The Project 3B brief sets three targets relevant to this workflow. The prototype illustrates the process. The following tests are proposed for the implemented application.
+
+| Target from the brief | How to measure it |
+|---|---|
+| At least 90% OCR field accuracy | Compare extracted values **before manual correction** with independently checked values on anonymised printed and handwritten DOs. Divide correct fields by all expected fields, counting missing values as errors. |
+| 70% reduction in data-entry time | Time the same set of DOs manually and with AI Import, including correction time. Divide the time saved by the original manual time. |
+| Same-day mismatch flags | Compare each known mismatch's upload date with its first alert date. Count missing alerts as failures. |
 
 ## 2. Actors and Responsibilities
 
@@ -54,8 +66,9 @@ Site staff can review and correct extracted information, manage delivery order d
 | Progress Claim Reconciliation (Member 4) | Uses verified delivery records for monthly claim reconciliation. |
 | Authentication and Access Management (Member 5) | Controls access to delivery order functions according to assigned roles. |
 
-
 ## 3. Detailed Use Cases
+
+The use cases define intended application behaviour. Section 5 identifies the clickable examples. Section 7.4 explains what the prototype simulates. Exception IDs are local to each use case, so UC01-E3 refers to the missing PO scenario.
 
 ### 3.1 UC01 – Import Delivery Order Using AI
 
@@ -71,7 +84,6 @@ Site staff can review and correct extracted information, manage delivery order d
 
 - Site Staff is authenticated and authorised to access Delivery Orders.
 - A signed delivery order is available for upload or digital capture.
-- The AI OCR service is available.
 
 #### Main Success Flow
 
@@ -80,8 +92,8 @@ Site staff can review and correct extracted information, manage delivery order d
 | 1 | Opens Delivery Orders. | Displays the Delivery Order Register. |
 | 2 | Selects AI Import. | Displays available document upload options. |
 | 3 | Uploads a supported PDF, JPG or PNG file. | Validates the file format and begins processing. |
-| 4 | Waits for extraction to complete. | Extracts the DO number, PO reference, supplier, delivery date, material description, quantity and unit. |
-| 5 | Reviews the extracted information. | Displays the original DO alongside extracted information and suggested PO matches. |
+| 4 | Waits for extraction to complete. | Attempts to extract the DO number, PO reference, supplier, delivery date, material description, quantity and unit. It checks for a matching PO. |
+| 5 | Reviews the extracted information. | Displays the original DO next to the extracted fields. The corrected example shows the suggested PO and remaining balance. |
 | 6 | Checks the extracted details against the original document. | Highlights potential discrepancies and validation issues. |
 | 7 | Selects Save as Draft. | Creates and stores the delivery order draft. |
 | 8 | Returns to the Delivery Order Register. | Displays the newly created record with Draft status. |
@@ -89,24 +101,27 @@ Site staff can review and correct extracted information, manage delivery order d
 #### Alternative Flows
 
 - **A1 – Mobile capture (Step 3):** Site Staff selects Take Photo or Choose from Gallery instead of uploading an existing file.
-- **A2 – Manual correction (Step 6):** Site Staff corrects an inaccurate extracted value before saving.
+- **A2 – Manual correction (Step 6):** Site Staff corrects an inaccurate value against the signed DO, checks the suggested PO, then resumes at Step 7.
 - **A3 – Incomplete draft (Step 7):** Site Staff saves incomplete information as a draft for later completion.
-- **A4 – Direct submission (Step 7):** Site Staff submits a complete and validated delivery order directly for verification instead of saving a draft.
+- **A4 – Direct submission (Step 7):** Site Staff submits a complete and validated delivery order directly for verification instead of saving a draft. Continue at UC03 Step 6 for submission checks, without reopening a draft.
 
 #### Exception Flows
 
 | ID | Exception | System Response |
 |---|---|---|
-| E1 | Unsupported file format | Rejects the file and prompts the user to upload a supported format. |
-| E2 | Blurry or unreadable document | Flags the record as Needs Review and allows re-upload. |
-| E3 | Missing or unreadable PO reference | Flags the record for manual PO matching review. |
-| E4 | Duplicate delivery order | Flags the duplicate and requires justification before an override request can be submitted for review. |
-| E5 | Excess delivery quantity | Generates an over-delivery alert and holds the record for review. |
-| E6 | Return or re-delivery detected | Flags the record for manual review of the quantity adjustment. |
+| ID and step | Exception | Response and next action |
+|---|---|---|
+| E1 · 3 | Unsupported file | Reject the file before processing. Choose a PDF, JPG or PNG and repeat Step 3. |
+| E2 · 4 | Blurry or unreadable scan | Show **Needs Review**. Select **Re-upload** and retry with a clearer copy. |
+| E3 · 4–6 | No reliable PO match | Hold the DO under **Needs Review**. Show the source and reason for manual matching. Section 8.3 shows an unreadable reference. |
+| E4 · 4–6 | Possible duplicate | Compare the existing DO. If this is a separate delivery, provide a reason and submit an override request. The record stays under **Needs Review** while the request is pending. |
+| E5 · 4–6 | Cumulative delivery exceeds tolerance | Show the excess and hold the delivery for authorised review. See the calculation in Section 6.4. |
+| E6 · 4–6 | Return or re-delivery | Hold the record until a reviewer confirms the original delivery and quantity adjustment. |
+| E7 · 4 | OCR service unavailable (proposed) | Report the service failure and offer a retry. Do not submit a record or classify the image as unreadable solely because the service failed. |
 
 #### Postconditions
 
-- A successfully saved delivery order is stored with Draft status.
+- Saving creates a **Draft**. Unsupported files and service failures do not produce a submitted DO.
 - A directly submitted delivery order receives Pending Verification status.
 - Unresolved exceptions requiring human review remain under Needs Review.
 - Unverified delivery records are excluded from progress claim reconciliation.
@@ -129,7 +144,7 @@ Site staff can review and correct extracted information, manage delivery order d
 | Step | User Action | System Response |
 |---|---|---|
 | 1 | Opens Delivery Orders. | Displays the Delivery Order Register with existing records and status counts. |
-| 2 | Searches using a DO number or supplier name. | Retrieves records matching the search criteria. |
+| 2 | Searches by DO number, for example DO-2208. The intended application also supports supplier-name searches. | Retrieves records matching the search criteria. |
 | 3 | Reviews the search results. | Displays the DO number, supplier, delivery date, linked PO and current status. |
 | 4 | Selects View on the required record. | Displays the stored delivery order details. |
 | 5 | Selects View Source DO. | Displays the original delivery document for comparison. |
@@ -141,7 +156,7 @@ Site staff can review and correct extracted information, manage delivery order d
 - **A2 – Date filtering (Step 2):** Site Staff selects a date range to retrieve relevant delivery records.
 - **A3 – Supplier filtering (Step 2):** Site Staff selects a supplier to retrieve associated delivery orders.
 - **A4 – Reset filters (Step 3):** Site Staff clears the applied filters to restore the complete register.
-- **A5 – Review flagged records (Step 4):** Site Staff opens a flagged delivery order to review the reason and available corrective actions.
+- **A5 – Review flagged records (Step 4):** Site Staff selects Review on a flagged record and checks its reason. For an unreadable scan, use Re-upload (UC01-E2). For a possible duplicate, follow UC01-E4.
 
 #### Exception Flows
 
@@ -177,15 +192,15 @@ Site staff can review and correct extracted information, manage delivery order d
 | 1 | Opens the Draft tab in the Delivery Order Register. | Displays saved delivery order drafts. |
 | 2 | Selects Edit on the required draft. | Displays editable delivery information alongside the original document. |
 | 3 | Compares the extracted information against the original DO. | Displays previously saved values for review. |
-| 4 | Corrects the extracted quantity from 8 m to 80 m. | Updates the displayed quantity while preserving other entered information. |
+| 4 | Corrects the quantity from 8 m to 80 m after checking the signed DO. | Updates the displayed quantity while preserving other entered information. |
 | 5 | Selects Save Changes. | Updates the existing draft and displays a success notification. |
 | 6 | Reopens the corrected draft and selects Submit for Verification. | Validates mandatory fields, delivery quantities and PO matching information. |
-| 7 | Reviews the submission confirmation. | Changes the record status from Draft to Pending Verification and makes it available to the Quantity Surveyor. |
+| 7 | Checks the confirmation and register status. | Changes the record status from Draft to Pending Verification and makes it available to the Quantity Surveyor. |
 
 #### Alternative Flows
 
 - **A1 – Save without submission (Step 5):** Site Staff saves the corrected information and retains Draft status for later submission.
-- **A2 – Direct submission (Step 5):** Site Staff selects Submit for Verification immediately after correcting the information. The system continues with validation.
+- **A2 – Direct submission (Step 5):** Site Staff selects Submit for Verification immediately after correcting the information. The system applies the Step 6 checks without reopening the draft.
 - **A3 – Cancel editing (Step 4):** Site Staff cancels the changes and returns to the previously saved draft.
 - **A4 – Complete incomplete draft (Step 4):** Site Staff enters previously missing mandatory information before submission.
 
@@ -198,6 +213,8 @@ Site staff can review and correct extracted information, manage delivery order d
 | E3 | Zero or negative delivery quantity | Prevents submission and requires a quantity greater than zero. |
 | E4 | Uncorrected OCR quantity discrepancy | Highlights the discrepancy and prompts the user to correct the quantity while preserving other entered information. |
 | E5 | Attempt to edit an already submitted DO | Restricts editing by providing read-only access to the submitted record. |
+
+For E1–E4, correct the affected fields and retry Step 6. If the details cannot be confirmed, retain the draft. If submission exposes an unresolved PO, duplicate or quantity issue, follow UC01-E3 to E6. For E5, return to UC02 to view the submitted record.
 
 #### Postconditions
 
@@ -233,7 +250,7 @@ Site staff can review and correct extracted information, manage delivery order d
 #### Alternative Flows
 
 - **A1 – Cancel deletion (Step 3):** Site Staff selects Cancel. The system closes the confirmation dialog and retains the original draft.
-- **A2 – Last draft deleted (Step 4):** If no drafts remain, the system displays an empty Draft tab with a zero record count.
+- **A2 – Last draft deleted (Step 4):** If no drafts remain, the Draft count falls to zero. Opening the tab shows an empty state.
 
 #### Exception Flows
 
@@ -258,7 +275,7 @@ Site staff can review and correct extracted information, manage delivery order d
 | BR01 | Only authorised Site Staff can import, create, edit, delete and submit delivery order drafts. |
 | BR02 | AI-extracted information must be reviewed by Site Staff before submission. |
 | BR03 | Incomplete delivery orders may be saved as drafts but cannot be submitted for verification. |
-| BR04 | Only delivery orders with Draft status can be edited or deleted by Site Staff. |
+| BR04 | Site Staff may edit or delete saved DOs only in Draft status. Re-uploading an unreadable document and requesting a duplicate review are separate recovery actions. |
 | BR05 | Potential duplicate delivery orders are identified using the supplier and DO number. |
 | BR06 | Duplicate override requests require justification and remain under review until an authorised reviewer resolves them. |
 | BR07 | Delivery orders without a reliable PO match must be flagged for human review. |
@@ -282,6 +299,16 @@ Site staff can review and correct extracted information, manage delivery order d
 | Unit | Required before submission. | Prompt the user to provide a unit. |
 | PO reference | Must have a reliable match before normal submission. | Flag unmatched records for human review. |
 | Override justification | Required when requesting a duplicate override. | Disable submission until a reason is provided. |
+
+### 4.3 Status and claim eligibility
+
+| Status | Meaning and available action | Eligible for claims? |
+|---|---|---|
+| Processing | OCR is reading the file. Wait for its result. | No |
+| Draft | Site Staff can resume, correct, delete or submit after validation. | No |
+| Needs Review | The record is held. Follow the displayed recovery action. Override pending is a reason within this status. | No |
+| Pending Verification | The Quantity Surveyor can review the submitted DO. Site Staff can view it. | No |
+| Verified | Member 3 has confirmed the delivery. Member 4 can include it for the relevant supplier and month. | Yes |
 
 ## 5. CRUD Mapping and Wireframe Traceability
 
@@ -309,14 +336,16 @@ The following table maps each use case to its corresponding screens and interact
 
 | Exception Scenario | Prototype Response |
 |---|---|
-| Unsupported file format | AI Import → Unsupported Format → Retry Upload |
+| Unsupported file format | AI Import → Try unsupported file → Format warning → Upload File |
 | Unreadable document | Processing → Needs Review → Re-upload |
 | Missing PO reference | PO Match Needs Review → Needs Review Register |
-| Duplicate delivery order | Duplicate Detected → Review Override → Enter Justification → Submit for Review → Override Pending |
+| Duplicate delivery order | Duplicate DO → Review override → Fill demo reason → Submit for Review → Needs Review (Override pending) |
 | Excess delivery quantity | Delivery Quantity Mismatch → Needs Review Register |
 | Return or re-delivery | Manual Review Required → Needs Review Register |
 | Incorrect OCR extraction | Review AI Extraction → Correct Quantity → Save or Submit |
-| Invalid mandatory fields | Validation Errors → Correct Information → Resubmit |
+| Invalid mandatory fields | Try invalid details → Submit for verification → Correct information → Submit for verification |
+
+The exception buttons in AI Import open sample scenarios. They demonstrate the intended response without performing live detection. UC01-E7 is a proposed service failure path with no corresponding Figma screen.
 
 ### 5.4 Prototype Reference
 
@@ -338,15 +367,15 @@ Select the Site Staff demo role to access the Delivery Order Management and AI I
 
 ### 6.2 Main User Journey
 
-**Scenario:** Site Staff receives a signed delivery order for 80 metres of T16 reinforcing steel from Meridian Steel. The delivery order, DO-2208, references PO-1052, which contains an ordered quantity of 100 metres.
+**Scenario:** Site Staff receives a signed delivery order for 80 metres of T16 reinforcing steel from Meridian Steel. The delivery order, DO-2208, references PO-1052, which contains an ordered quantity of 100 metres. Assume no earlier verified deliveries for this example.
 
 | Stage | User Action | System Response | Pain Point | Improvement |
 |---|---|---|---|---|
 | 1. Access DO Register | Opens Delivery Orders and selects AI Import. | Displays the register and available upload options. | Difficulty managing scattered physical documents. | Centralised delivery record management. |
 | 2. Upload Document | Uploads a photograph of the signed DO. | Validates the file format and begins processing. | Manual transcription is time-consuming. | Digital document capture reduces manual entry. |
-| 3. AI Extraction | Waits for document processing. | Extracts delivery details and suggests PO-1052 as a matching purchase order. | Handwritten information may be misinterpreted. | Automated extraction reduces repetitive work. |
+| 3. AI Extraction | Waits for document processing. | Reads the handwritten quantity as 8 m and checks the PO reference. | Handwritten information may be misinterpreted. | Automated extraction reduces repetitive work. |
 | 4. Review and Correct | Identifies that 80 m was incorrectly extracted as 8 m and corrects the quantity. | Displays the original document alongside extracted information and updates the corrected value. | Incorrect quantities could affect subsequent reconciliation. | Human review improves data accuracy. |
-| 5. Validate and Match | Reviews the matching PO and corrected delivery details. | Identifies a partial delivery of 80 m against 100 m ordered, with 20 m remaining. | Manual comparison may overlook discrepancies. | Automatic matching supports early discrepancy detection. |
+| 5. Validate and Match | Reviews the matching PO and corrected delivery details. | Suggests PO-1052. The corrected 80 m would leave 20 m against the 100 m order. Verification is still pending. | Manual comparison may overlook discrepancies. | Automatic matching supports early discrepancy detection. |
 | 6. Submit and Track | Selects Submit for Verification and checks the register. | Updates the status to Pending Verification and makes the record available to the Quantity Surveyor. | Difficulty tracking submitted documents. | Status tracking improves visibility and accountability. |
 
 ### 6.3 Alternative User Journeys
@@ -366,7 +395,7 @@ Select the Site Staff demo role to access the Delivery Order Management and AI I
 | Blurry photograph | Site Staff uploads an unreadable image. | Marks the record as Needs Review. | Upload a clearer photograph. |
 | Missing PO reference | The PO reference cannot be reliably extracted. | Flags the delivery for human review. | Await manual matching review. |
 | Duplicate delivery | A previously recorded DO number is detected for the same supplier. | Displays a duplicate warning. | Provide justification and submit an override request if legitimate. |
-| Excess delivery | A new delivery of 30 m brings the cumulative quantity to 110 m against an order of 100 m with zero tolerance. | Flags an excess of 10 m and holds the delivery. | Await authorised review and resolution. |
+| Excess delivery | In a later scenario, 80 m is already verified. A further 30 m would bring the total to 110 m against 100 m ordered with zero tolerance. | Flags an excess of 10 m and holds the delivery. | Await authorised review and resolution. |
 | Invalid information | Site Staff attempts to submit incomplete or invalid details. | Highlights validation errors and prevents submission. | Correct the information and resubmit. |
 | Return or re-delivery | A delivery requires a quantity adjustment. | Flags the record for manual review. | Await confirmation of the correct adjustment. |
 
@@ -380,19 +409,11 @@ Select the Site Staff demo role to access the Delivery Order Management and AI I
 
 ## 7. AI Collaboration and Refinement
 
-### 7.1 Use of Generative AI
+### 7.1 AI tools and scope of assistance
 
-**AI Tool Used:** ChatGPT
+ChatGPT assisted with the requirements, use cases, validation rules, navigation mapping and user journey in Sections 1–6. It also helped evaluate the prototype, draft the explanations in Sections 7–9 and render the supplied Figma frames for comparison. Figma was used for the interactive prototype.
 
-**Prototyping Tool:** Figma
-
-Generative AI was used to assist with:
-
-- Developing use cases and user journey descriptions.
-- Generating initial wireframe designs.
-- Identifying workflow inconsistencies and missing interactions.
-- Evaluating exception handling and CRUD coverage.
-- Suggesting improvements to the prototype.
+The AI used during design is separate from the proposed OCR service. The prototype uses sample values. No live OCR accuracy result is claimed.
 
 ### 7.2 Critical Evaluation of AI-Generated Wireframes
 
@@ -407,7 +428,7 @@ their potential impact and the refinements introduced.
 |---|---|---|---|
 | Flagged delivery records disappeared when returning to the register. | Unresolved deliveries could be overlooked. | Retained flagged records under Needs Review. | Improves traceability and ensures outstanding issues remain visible. |
 | Duplicate override lacked justification and submission steps. | Duplicate records could be handled without sufficient accountability. | Required an override reason and submission for authorised review. | Prevents Site Staff from independently bypassing duplicate checks. |
-| The missing PO scenario displayed a valid PO reference. | The exception scenario contradicted the source document. | Introduced a separate sample DO with an unreadable PO reference. | Ensures realistic and consistent exception testing. |
+| The missing PO scenario displayed a valid PO reference. | The same reference matched in the success example, leaving the failure unexplained. | Introduced a separate sample DO with an unreadable PO reference. | Ensures realistic and consistent exception testing. |
 | OCR processing required manual navigation. | Created an unnecessary interaction during an automated process. | Introduced an automatic 1.5-second prototype transition. | Simulates automated document processing more realistically. |
 | Quantity validation replaced previously entered information with unrelated errors. | Users could become confused or repeat data entry unnecessarily. | Preserved existing information while highlighting the specific quantity discrepancy. | Improves error recovery and reduces unnecessary rework. |
 | Search and filter controls were initially non-interactive. | Users could not demonstrate record retrieval effectively. | Added interactive search, date and supplier filter examples. | Improves usability and demonstrates Retrieve functionality. |
@@ -442,6 +463,10 @@ record integrity during verification.
 
 ### 7.4 Prototype Limitations
 
+- Take Photo, Choose from Gallery and Upload File lead to a sample processing screen. A separate mobile camera flow and stacked mobile layout have not been verified.
+- Search, filters, quantity edits and override reasons use predefined examples. “Fill demo reason” simulates entering a justification.
+- Section 4.2 defines intended validation. The prototype demonstrates selected cases, including a missing supplier, invalid date and zero quantity. Arbitrary inputs and service outages require implementation tests.
+
 - OCR extraction is simulated using predetermined sample data.
 - The automatic processing transition represents a simulated
   workflow rather than measured processing performance.
@@ -452,21 +477,21 @@ record integrity during verification.
 
 ## 8. Supporting Evidence
 
+The images below are local renders of saved Figma frames from *ConstructFlow · Project 3B Base Prototype.fig* and *Tiong Seng Contractors (3).fig*. Each comparison describes the navigation used to reach the recorded state.
+
 ### 8.1 Record Traceability Refinement
 
 **Before Refinement**
 
-After identifying a missing PO reference, the original prototype returned users to an empty Delivery Order Register. This created a risk of unresolved delivery records being overlooked.
+In UC01-E3, selecting **AI Import → Missing PO → Back to Delivery Orders** led to **All DOs (0)**, even though the previous screen said the DO was held. This created a risk of unresolved delivery records being overlooked.
 
-<img width="2560" height="1560" alt="flagged_before" src="https://github.com/user-attachments/assets/23477964-9996-4a84-870a-46a405388f79" />
-
+![Flagged before](https://github.com/user-attachments/assets/23477964-9996-4a84-870a-46a405388f79)
 
 **After Refinement**
 
-The refined prototype retains the flagged delivery order under Needs Review, displays the reason for the exception and provides an in-app alert.
+Repeating the same path shows **Needs Review (1)** with DO-2208 and the alert **No confirmed PO**.
 
-<img width="2560" height="1560" alt="flagged_after" src="https://github.com/user-attachments/assets/1080d86e-efbf-47ad-ad36-93f77ad3789a" />
-
+![Flagged after](https://github.com/user-attachments/assets/1080d86e-efbf-47ad-ad36-93f77ad3789a)
 
 **Impact**
 
@@ -476,18 +501,19 @@ Improves record traceability and allows Site Staff to monitor unresolved deliver
 
 **Before Refinement**
 
-The original prototype displayed a predetermined override reason and pending review status without allowing Site Staff to provide justification or explicitly submit a request.
+In UC01-E4, **Duplicate DO → Review override** displayed a predetermined override reason and pending review status without allowing Site Staff to provide justification or explicitly submit a request.
 
-<img width="2560" height="1560" alt="override_before" src="https://github.com/user-attachments/assets/8145b61f-2965-4773-8cd6-dfb29dbe0261" />
+![Override before](https://github.com/user-attachments/assets/8145b61f-2965-4773-8cd6-dfb29dbe0261)
 
 **After Refinement**
 
-The refined prototype requires Site Staff to provide an override justification before enabling submission for review.
+The revised screen initially has no active submission link. Selecting **Fill demo reason** supplies a sample justification and enables **Submit for Review**.
 
-<img width="2560" height="1560" alt="override_after" src="https://github.com/user-attachments/assets/3d04fec8-ab4a-4311-af7f-63edfe61494a" />
+![Override after](https://github.com/user-attachments/assets/3d04fec8-ab4a-4311-af7f-63edfe61494a)
+
 Upon submission, the system displays a confirmation message and retains the delivery under Needs Review with an Override Pending status.
 
-<img width="2560" height="1560" alt="override_pending" src="https://github.com/user-attachments/assets/f20c7274-de14-4687-85d8-8541b7c4fef5" />
+![Override pending](https://github.com/user-attachments/assets/f20c7274-de14-4687-85d8-8541b7c4fef5)
 
 **Impact**
 
@@ -497,15 +523,15 @@ Improves accountability by requiring documented justification and prevents Site 
 
 **Before Refinement**
 
-The original missing PO scenario displayed a source document containing a valid PO reference (PO-1052), contradicting the system's warning that no reliable PO match was found.
+In UC01-E3, **Missing PO → View source DO** showed PO-1052, the same reference matched in the successful example. The sample gave no reason for the failed match.
 
-<img width="2560" height="1560" alt="missing_po_before" src="https://github.com/user-attachments/assets/9b5fe9f4-ba02-42f1-8d43-c30880987994" />
+![Missing po before](https://github.com/user-attachments/assets/9b5fe9f4-ba02-42f1-8d43-c30880987994)
 
 **After Refinement**
 
 A separate sample delivery order was introduced with an unreadable PO reference. The PO matching status was changed to pending, and the remaining PO balance was marked as unknown.
 
-<img width="2560" height="1560" alt="missing_po_after" src="https://github.com/user-attachments/assets/5cea9518-1e4d-4cf0-b81e-7002eee2ffae" />
+![Missing po after](https://github.com/user-attachments/assets/5cea9518-1e4d-4cf0-b81e-7002eee2ffae)
 
 **Impact**
 
@@ -517,7 +543,7 @@ Improves the accuracy and consistency of exception testing by ensuring that the 
 
 #### 8.4.1 Earlier Wireframe Design Prompt
 
-The following prompt excerpt was used during the development of the integrated wireframe.
+The following excerpt comes from earlier team design work. Its exact position in the original prompt sequence is unconfirmed.
 
 > M2 — Delivery Order Management & AI Extraction. Preserve the DO register. Add single-file upload, mobile photo capture, processing, side-by-side source and extracted-field review on desktop, stacked review on mobile, manual correction, save/submit, failure recovery and draft deletion. Make it clear that confirming extracted fields sends the DO for verification.
 
@@ -538,13 +564,34 @@ Further evaluation of the generated prototype identified inconsistencies in reco
 - Preserve existing information during validation errors.
 - Improve search and filtering interactions.
 
-#### 8.4.3 Evaluation of Final Output
+#### 8.4.3 Follow-up review and decisions
 
-The revised prototype demonstrates improved record traceability, exception handling and workflow consistency.
+An actual follow-up request to ChatGPT during the DO review was:
 
-AI-generated suggestions were evaluated against the business requirements and existing user journey. Refinements were prioritised according to their impact on data accuracy, usability and accountability.
+> i only want to care abt do first, wtv that needs to be fulfiled in ai import, do, is it completed?
 
-The before-and-after comparisons in Sections 8.1 to 8.3 demonstrate the resulting improvements.
+The review focused on the Site Staff path. Sections 8.1–8.3 compare the earlier and revised outputs. The design retained manual correction because a plausible positive value such as 8 m can still be wrong. It also kept duplicate approval separate from the request. A reason explains why a shipment may be legitimate, but only an authorised reviewer can clear the flag.
+
+#### 8.4.4 Review of the AI-assisted use case draft
+
+| Earlier AI draft | Revised documentation | Reason for the change |
+|---|---|---|
+| “The AI OCR service is available.” | UC01-E7 specifies an unavailable-service response as a proposed requirement. | Distinguishes a service failure from an unreadable document. |
+| “Enter Justification” in the prototype navigation | Section 5.3 names the actual **Fill demo reason** action. | A preset value cannot demonstrate free-text validation. |
+| “Extracts delivery details and suggests PO-1052 as a matching purchase order.” | Section 6.2 separates the initial 8 m extraction from the corrected 80 m comparison. | Makes the human check and the timing of the PO suggestion explicit. |
+
+### 8.5 Review record
+
+The checks below are based on saved prototype connections and frame content. They were AI-assisted and do not establish live application behaviour.
+
+| Check | Evidence and outcome |
+|---|---|
+| Can Site Staff lose sight of a held DO after returning to the register? | The revised missing PO path retains one record in Needs Review (Section 8.1). |
+| Can an override request count as approval? | Submission leaves the flag active and the DO held (Section 8.2). |
+| Does correction create a second delivery? | The update example retains DO-2208 and shows 80 m. Persistent storage still requires testing. |
+| Does the role match the action? | The Site Staff path exposes import and draft management. The QS and Project Manager DO views hide AI Import. |
+
+**Peer review:** No peer approval is claimed in this document. Record actual feedback, the resulting changes and the review outcome in `PeerReview_PehYee.md` before submission.
 
 ## 9. References
 

@@ -17,7 +17,7 @@
 
 | Item | Details |
 |---|---|
-| Student | [Enter full name] |
+| Student | Tan Yi Xuan |
 | Individual responsibility | Member 1 — Procurement / Purchase Order Management |
 | Project | 3B — Automated Delivery Order (DO) Verification and Progress Claim Reconciliation |
 | Client | Tiong Seng Contractors |

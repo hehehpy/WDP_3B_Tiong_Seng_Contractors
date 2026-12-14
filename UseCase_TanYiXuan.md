@@ -733,13 +733,6 @@ The register displays the preset combined-filter result (UC-PO-08; T29).
 <img width="1280" height="780" alt="07_after_filter" src="https://github.com/user-attachments/assets/ac67a98f-deec-4454-9312-132c8744ed83" />
 
 
-#### R08 — Unsaved changes
-
-A confirmation offers recovery choices before discarding work (UC-PO-01/03/06; T14).
-
-<img width="1280" height="780" alt="08_after_unsaved" src="https://github.com/user-attachments/assets/e1f15549-36bd-4542-a52f-b101bb0dda7b" />
-
-
 ### 14.6 AI prompts and refinement history
 
 **AI tool:** ChatGPT

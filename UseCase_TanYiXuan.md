@@ -644,11 +644,10 @@ The earlier images are captures from the supplied Figma recording. The later ima
 
 **Before**
 
-![Before register](<img width="3024" height="1724" alt="01_before_register" src="https://github.com/user-attachments/assets/7f3d18b3-7761-4854-a70b-61bcdf4317dc" />)
+(<img width="3024" height="1724" alt="01_before_register" src="https://github.com/user-attachments/assets/7f3d18b3-7761-4854-a70b-61bcdf4317dc" />)
 
 **After**
-
-![After register](<img width="1280" height="780" alt="01_after_register" src="https://github.com/user-attachments/assets/077ae9cf-de1d-4698-a340-53babe58d4ae" />)
+(<img width="1280" height="780" alt="01_after_register" src="https://github.com/user-attachments/assets/077ae9cf-de1d-4698-a340-53babe58d4ae" />)
 
 
 #### 14.5.2 — Multiple material lines and calculations
@@ -662,12 +661,12 @@ The earlier images are captures from the supplied Figma recording. The later ima
 
 **Before**
 
-![Before materials](<img width="3024" height="1724" alt="02_before_materials" src="https://github.com/user-attachments/assets/da447047-605c-4113-b2b7-5beb9ddf2441" />
+(<img width="3024" height="1724" alt="02_before_materials" src="https://github.com/user-attachments/assets/da447047-605c-4113-b2b7-5beb9ddf2441" />
 )
 
 **After**
 
-![After materials](<img width="1280" height="780" alt="02_after_materials" src="https://github.com/user-attachments/assets/6743d1a4-a838-4b5b-9dd9-f96b7e079197" />
+(<img width="1280" height="780" alt="02_after_materials" src="https://github.com/user-attachments/assets/6743d1a4-a838-4b5b-9dd9-f96b7e079197" />
 )
 
 
@@ -682,12 +681,11 @@ The earlier images are captures from the supplied Figma recording. The later ima
 
 **Before**
 
-![Before draft](<img width="3024" height="1724" alt="03_before_draft" src="https://github.com/user-attachments/assets/33846d7f-8b03-4286-8ec5-ef20f995109b" />
+(<img width="3024" height="1724" alt="03_before_draft" src="https://github.com/user-attachments/assets/33846d7f-8b03-4286-8ec5-ef20f995109b" />
 )
 
 **After**
-
-![After draft](<img width="1280" height="780" alt="03_after_draft" src="https://github.com/user-attachments/assets/6345216a-f62d-49fa-9b17-382b348c52bb" />
+(<img width="1280" height="780" alt="03_after_draft" src="https://github.com/user-attachments/assets/6345216a-f62d-49fa-9b17-382b348c52bb" />
 )
 
 
@@ -702,12 +700,12 @@ The earlier images are captures from the supplied Figma recording. The later ima
 
 **Before**
 
-![Before pdf](<img width="3024" height="1724" alt="04_before_pdf" src="https://github.com/user-attachments/assets/8a744374-8308-4ffd-b505-2b25d0536b47" />
+(<img width="3024" height="1724" alt="04_before_pdf" src="https://github.com/user-attachments/assets/8a744374-8308-4ffd-b505-2b25d0536b47" />
 )
 
 **After**
 
-![After pdf](<img width="1280" height="780" alt="04_after_pdf" src="https://github.com/user-attachments/assets/6aa2d62d-e8bb-485d-ba5d-8de2ec71214f" />
+(<img width="1280" height="780" alt="04_after_pdf" src="https://github.com/user-attachments/assets/6aa2d62d-e8bb-485d-ba5d-8de2ec71214f" />
 )
 
 
@@ -719,21 +717,20 @@ These screenshots document specific later states. No equivalent earlier image ha
 
 Field-specific error messages show the intended correction path (UC-PO-01; T02).
 
-![R05 — Required-field validation](<img width="1280" height="780" alt="05_after_validation" src="https://github.com/user-attachments/assets/29db97d1-4a00-4e0d-99b7-f8601b533187" />
+(<img width="1280" height="780" alt="05_after_validation" src="https://github.com/user-attachments/assets/29db97d1-4a00-4e0d-99b7-f8601b533187" />
 )
 
 #### R06 — Linked-record protection and progress
 
 PO-1052 displays verified delivery progress and a protection warning (UC-PO-07/09; T25, T32).
-
-![R06 — Linked-record protection and progress](<img width="1280" height="780" alt="06_after_protection" src="https://github.com/user-attachments/assets/0fafb5ad-08b6-4d27-9795-e3a7d0214744" />
+(<img width="1280" height="780" alt="06_after_protection" src="https://github.com/user-attachments/assets/0fafb5ad-08b6-4d27-9795-e3a7d0214744" />
 )
 
 #### R07 — Combined filtering
 
 The register displays the preset combined-filter result (UC-PO-08; T29).
 
-![R07 — Combined filtering](<img width="1280" height="780" alt="07_after_filter" src="https://github.com/user-attachments/assets/ac67a98f-deec-4454-9312-132c8744ed83" />
+(<img width="1280" height="780" alt="07_after_filter" src="https://github.com/user-attachments/assets/ac67a98f-deec-4454-9312-132c8744ed83" />
 )
 
 #### R08 — Unsaved changes

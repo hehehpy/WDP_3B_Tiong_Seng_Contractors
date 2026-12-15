@@ -815,6 +815,7 @@ The following review concerns the documentation and supplied prototype evidence;
 | Prototype alignment | Use cases are mapped to the V3.1 prototype scenarios; live interaction results are not yet verified. |
 | Integration | Dependencies between Procurement and other modules are identified. |
 
+**Peer Evaluations:** [View Peer Evaluations by Tan Yi Xuan](PeerEvaluation_TanYiXuan.md)
 ---
 
 ## 16. Assumptions, open decisions and limitations

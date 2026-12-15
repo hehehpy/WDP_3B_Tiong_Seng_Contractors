@@ -402,7 +402,7 @@ The earlier Project Manager permission overview allowed role lookup but could no
 
 **AI assistance** — ChatGPT drafted the scenarios, rules and traceability table from the supplied export and Week 9 brief. The frame text and stored links were checked against the export. Sections 8 and 9 document design evaluation and recovered prompts. No peer sign-off or live user testing is claimed.
 
-## 7 Administrator journey
+## 7 Administrator User journey
 
 ### The person and the decision
 
@@ -414,7 +414,7 @@ This is a constructed persona statement. The concerns and emotions below are des
 
 **What success looks like** — Aaron can submit a delivery while working as Site Staff. When he becomes a Quantity Surveyor (QS), delivery submission disappears from his permission preview. Verification and progress claims become available. His identity and project stay the same.
 
-### Journey map
+### User Journey map
 
 Read down the table in time order. Each stage connects to a use case in section 4.
 

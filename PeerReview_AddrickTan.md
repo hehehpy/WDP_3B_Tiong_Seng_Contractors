@@ -1,8 +1,8 @@
 # Peer Review — Progress Claim & Reconciliation Management
 
 **Project:** Project 3B — Tiong Seng Contractors  
-**Feature Owner:** Addrick (Member 4)  
-**Document Reviewed:** UseCase_Addrick.md 
+**Feature Owner:** Addrick Tan (Member 4)  
+**Document Reviewed:** UseCase_AddrickTan.md 
 **Review Status:** Peer review completed — implementation validation pending.
 
 

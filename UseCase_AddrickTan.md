@@ -381,5 +381,3 @@ The conversation demonstrates my evaluation of manual claim creation and conside
 ### Peer Review
 
 Peer review feedback and subsequent refinements are documented separately in PeerReview_Addrick.md.
-<img width="1022" height="581" alt="original_user_journey" src="https://github.com/user-attachments/assets/968a95a3-35b9-41c3-aded-1daab49e5b3a" />
-<img width="1022" height="581" alt="original_user_journey" src="https://github.com/user-attachments/assets/d97336f2-3751-464b-845f-d7ab1c7a0157" />

@@ -117,7 +117,7 @@ The use cases define intended application behaviour. Section 5 identifies the cl
 - **A5 – Submit directly (Step 7).** Select Submit for verification instead of saving. Apply UC03 Step 6 checks to the current record and continue to Step 7 of UC03 without reopening a draft.
 - **A6 – Replace the source (Steps 5–6).** Select Re-upload to return to AI Import and choose the correct document.
 
-- **A7 – Suggested PO without a readable reference (Steps 4–6, proposed).** Compare the available supplier, material, measure and unit, date and address. If one candidate is plausible, display its PO number, the matching fields and any uncertainty. Keep the original reference marked unreadable. Send the suggestion for QS confirmation under Needs Review. If several candidates are plausible or none is reliable, use E3. An exact reference never overrides a conflicting field (E8).
+- **A7 – Suggested PO without a readable reference (Steps 4–6, simulated).** Compare the available supplier, material, measure and unit, date and address. If one candidate is plausible, display its PO number, the matching fields and any uncertainty. Keep the original reference marked unreadable. Send the suggestion for QS confirmation under Needs Review. If several candidates are plausible or none is reliable, use E3. An exact reference never overrides a conflicting field (E8).
 
 #### Exception Flows
 
@@ -130,7 +130,7 @@ The use cases define intended application behaviour. Section 5 identifies the cl
 | E5 · 4–6 | Cumulative delivery exceeds the PO quantity | Show the excess and hold the delivery for QS review. See the calculation in Section 6.4. |
 | E6 · 4–6 | Return or re-delivery | Hold the record until the QS checks the original DO and supporting documents and confirms the adjustment. Do not count a replacement as another receipt automatically. |
 | E7 · 4 | OCR service unavailable (proposed) | Report the service failure and offer a retry. Do not submit a record or classify the image as unreadable solely because the service failed. |
-| E8 · 5–6 | PO number exists but the material, unit or supplier conflicts (proposed) | Show both values and flag the conflict on the same day. Correct a transcription error against the source. If the documents disagree, hold the record for the QS. |
+| E8 · 5–6 | PO number exists but the material, unit or supplier conflicts (material and supplier simulated separately, unit conflict proposed) | Show both values and flag the conflict on the same day. Correct a transcription error against the source. If the documents disagree, hold the record for the QS. |
 
 #### Postconditions
 
@@ -178,7 +178,7 @@ The use cases define intended application behaviour. Section 5 identifies the cl
 | E1 | No matching records | Displays an empty result and allows the user to adjust or reset filters. |
 | E2 | No records under the selected status | Displays an empty state with the corresponding zero record count. |
 
-For a pending override, the current register displays **Awaiting QS review**. It has no link to reopen the request. A read-only detail view of the submitted reason is proposed in Section 7.4.
+For a pending override, open **Needs Review → View request**. The read-only view shows the DO, PO, quantity, status and assigned reviewer. **View Source DO** opens the evidence. The justification field refers to the original request without reproducing the submitted reason. See Section 7.4.
 
 #### Postconditions
 
@@ -331,7 +331,7 @@ For E1–E4, correct the affected fields and retry Step 6. If the details cannot
 - For an unresolved business discrepancy, display a **same-day in-app alert** with the intake or DO reference, reason and next action. Keep the record visible under **Needs Review** and excluded from claims. Mark it as sent to the QS only once routing is confirmed.
 - The source, extracted values, corrections and proposed PO link remain traceable. Member 3 handles verification. Member 4 uses the verified result in the monthly supplier summary.
 
-**Prototype coverage:** Section 5 maps the simulated examples. The successful fallback suggestion, conflicting-field branch and live balance recheck are design requirements awaiting confirmation in the reviewed prototype. Same-day timing requires implementation testing.
+**Prototype coverage.** Section 5 shows separate examples of a suggested PO, no reliable match, a supplier conflict, a material conflict and an OCR transcription error. A unit-only conflict, live balance recheck and same-day alert timing still require testing.
 
 ## 4. Business Rules and Validation
 
@@ -428,12 +428,24 @@ The following table maps each use case to its corresponding screens and interact
 | Unreadable document | Try blurry scan → Processing → Needs Review → Re-upload |
 | Missing PO reference | Missing PO → PO Match Needs Review → Back to Delivery Orders → Needs Review |
 | Duplicate delivery order | Duplicate DO → Review override → Fill demo reason → Submit for Review → Needs Review (Override pending) |
-| Excess delivery quantity | Quantity mismatch → Delivery Quantity Mismatch → Back to Delivery Orders → Needs Review |
+| Excess delivery quantity | Quantity mismatch → Delivery Quantity Mismatch → Submit for QS Review → Needs Review |
 | Return or re-delivery | Return or re-delivery → Read-only details → Back to Delivery Orders → Needs Review |
 | Incorrect OCR extraction | Test handwriting → Review AI Extraction → Correct quantity to 80 m → Save as Draft or Submit for verification |
 | Invalid mandatory fields | Test handwriting → Try invalid details → Submit for verification → Correct information → Submit for verification |
 
-The exception buttons in AI Import open sample scenarios. They demonstrate the intended response without performing live detection. UC01-A7, UC01-E7 and UC01-E8 are proposed tests. No dedicated service-outage or conflicting-material screen was confirmed.
+The **AI Import → More test scenarios** menu opens independent examples. Start each route below from this menu. The examples use fictional records and preset actions.
+
+| Scenario | Action and expected result |
+|---|---|
+| Suggested PO match · UC01-A7 | Select **Suggested PO match**. After processing, compare the evidence for PO-1052. The source reference stays unreadable. Select **Submit for QS Review** to hold the suggestion under Needs Review. |
+| Material mismatch · UC01-E8 | Open **Material mismatch**. MAT-001 shows T20 on the signed DO and T16 on PO-1052. Select **Submit for QS Review**. The held record remains excluded from claims. |
+| Supplier mismatch · UC01-E8 | Open **Supplier mismatch**. SUP-001 shows Example supplier B against Meridian Steel. Select **Submit for QS Review**. The record stays under Needs Review. |
+| OCR material correction · UC01-A3 | Open **OCR material correction**. The source shows T16 and OCR shows T20. Select **Correct to T16 and revalidate** to return to the corrected review before submission. |
+| Pending override · UC02 | Open **View override request** to inspect the read-only request and source. Section 5.5 covers the route from submission. |
+| Unreadable scan recovery · UC01-E2 | Open **Unreadable scan recovery → Re-upload · IMP-001 → Confirm and Extract**. The replacement preview and processing screen use the same upload reference. |
+| Multiple-record register · UC02 | Open **Multiple-record register**. Check the three initial records, one each in Draft, Needs Review and Pending Verification. Filter by status and reset the filters. |
+
+These screens simulate decisions. They do not measure OCR performance or prove that the system saves successive uploads. UC01-E7 remains a proposed service-outage test.
 
 ### 5.4 Prototype Reference
 
@@ -449,7 +461,7 @@ Choose **Choose demo role → Site Staff → Use demo credentials → Sign in**.
 2. If it is the same delivery, return to the register without requesting an exception. Do not add its quantity to the PO.
 3. If it is a separate shipment, select **Review override**. Without a reason, submission is inactive. **Fill demo reason** supplies the example of a supplier reusing a reference.
 4. **Cancel** returns to the empty reason screen. **Submit for Review** records a request and returns to **Needs Review** with **Override pending**.
-5. Check that the flag remains active. The request does not overwrite the existing delivery or add a verified quantity. Any further approval belongs to the downstream review process.
+5. Select **View request** and check that **Override pending** is still displayed. Use **View Source DO** to inspect the document. Only the authorised reviewer can resolve the flag. The record remains excluded from claims until verified.
 
 **Expected outcome.** The original and flagged copy remain distinguishable. The current demonstration shows one held record. Simultaneous display of both intake IDs is a proposed enhancement.
 
@@ -499,8 +511,10 @@ Choose **Choose demo role → Site Staff → Use demo credentials → Sign in**.
 | Missing PO reference | The PO reference is unreadable. | The fallback checks do not identify a reliable PO in this sample. | Inspect the source, re-upload a clearer copy if available or leave the record for QS review. |
 | Duplicate delivery | A previously recorded DO number is detected for the same supplier. | Displays a duplicate warning. | Provide justification and submit an override request if legitimate. |
 | Excess delivery | In a later scenario, 80 m is already verified. A further 30 m would bring the total to 110 m against 100 m ordered with zero tolerance. | Flags an excess of 10 m and holds the delivery. | Leave the 30 m on hold for QS review. The previously verified 80 m remains separate. |
-| Plausible fallback (proposed) | A supplier name, material, quantity, address and date suggest one PO despite an unreadable reference. | Shows why the PO is suggested and identifies uncertainty. | Send to QS review. Do not mark verified. |
-| Conflicting material (proposed) | The signed DO says T20 but the referenced PO line says T16. | Highlights both values and holds the record. | Correct a reading error only if the signed source supports it. Otherwise send for QS investigation. |
+| Suggested PO match | A supplier name, material, quantity, address and date suggest PO-1052 despite an unreadable reference. | Shows why the PO is suggested and identifies uncertainty. | Send to QS review. Do not mark verified. |
+| Material mismatch | The signed DO says T20 but the referenced PO line says T16. | Highlights both values and holds the record. | Correct a reading error only if the signed source supports it. Otherwise send for QS investigation. |
+| Supplier mismatch | Compares Example supplier B on SUP-001 with Meridian Steel on PO-1052. | Shows the supplier conflict and preserves the signed details. | Submit for QS review and confirm the record is held. |
+| OCR material correction | Checks the signed DO and sees T16 where OCR read T20. | Offers correction and revalidation. | Correct the extraction to T16. If the signed DO itself says T20, use the material mismatch route instead. |
 | OCR outage (proposed) | Confirms an upload when the service is unavailable. | Reports a service failure without submitting the DO. | Retry when available. Check that the retry produces only one intake. |
 | Invalid information | Site Staff attempts to submit incomplete or invalid details. | Highlights validation errors and prevents submission. | Correct the information and resubmit. |
 | Return or re-delivery | A delivery requires a quantity adjustment. | Flags the record for manual review. | The QS checks the original DO and confirms the adjustment before verification. |
@@ -587,18 +601,18 @@ record integrity during verification.
 
 ### 7.4 Prototype limitations and acceptance checks
 
-The following findings concern the reviewed prototype. The proposed changes are open until retested. The labels in Section 5 describe the existing demo.
+The table separates changes visible in the latest saved Figma screens from checks that still require a walkthrough or implementation test.
 
 | Priority and case | Current evidence | Proposed correction and pass condition |
 |---|---|---|
-| High · UC01-E3 | Missing PO details show 18 Nov 2026. The register displays a dash. Filtering by 18 Nov hides DO-2208. | Use the extracted date in every state. Applying the filter must return 1 of 1, with the PO still unresolved. |
+| UC01-E3 · Date filter updated | The register shows 18 Nov 2026. The matching date filter returns DO-2208 as 1 of 1 with no confirmed PO. | Reset the filter and reopen the record. The missing PO must remain unresolved. |
 | High · UC01-E2 | The blurry-scan register shows Meridian Steel and 18 Nov, yet the detail marks both unavailable. | Show the filename and unknown fields consistently until confirmed. If values come from upload metadata, label their source. |
-| High · UC01-E5 | The warning asks Site Staff to submit a discrepancy. Only navigation back to import or the register is available. | Choose a routing rule with Member 3. Prefer automatic routing on detection. Confirm “Sent for QS review” only when the QS queue contains the same case. Otherwise provide an explicit submission action and receipt. |
+| High · UC01-E5 | **Submit for QS Review** now leads to Needs Review with a 10 m excess. **Back to Delivery Orders** reaches the same screen. | Confirm with Member 3 whether returning also routes the case. Test that an explicit submission creates exactly one QS review item. |
 | High · UC01-E5/E6 | The quantity exception and return example both show “Unassigned” as the DO number. | Keep unconfirmed source numbers unknown and give each intake a distinct reference that follows it into review. |
 | High · UC01/UC02 handoff | The Site Staff missing-PO example is DO-2208 for 80 m. The QS missing-PO example is a separate synthetic 20 m case. DO-2208 appears pending in one register and verified in the verification view. | Label separate scenarios or use one shared intake with matching values and explicit before/after timestamps. A state change must be traceable to a verification outcome. |
-| Medium · UC02 | The pending override row shows its status but has no View action. | Allow read-only access to the submitted reason and source. Do not enable another request while one is pending. |
-| Medium · UC01-A7/E8 | The interface describes fallback checks but only demonstrates a failed fallback. A conflicting material with a valid PO has no dedicated branch. | Add one plausible candidate and one genuine conflict. Show which values agree or differ and hold each for review. |
-| Medium · UC03/UC04 | Single-record examples do not establish persistence across successive imports. | Save draft A, import B and delete A. B must remain unchanged. Verify the status counts after each action. |
+| Medium · UC02 | **View request** opens the pending request and links to its source. The reason is a placeholder and the submission date is unconfirmed. | Show the exact submitted justification and confirmed submission details. Keep the view read-only while pending. |
+| UC01-A7/E8 · Separate examples added | The prototype shows suggested PO-1052, supplier and material conflicts, and an OCR material correction. | Check that a genuine conflict stays held and only a source-supported reading error is corrected. Add a unit-only conflict test. |
+| Medium · UC03/UC04 | The three-record demo uses preset data. Persistence across successive imports remains unverified. | Save draft A, import B and delete A. B must remain unchanged. Verify the status counts after each action. |
 
 **Simulation boundary.** Camera, gallery and file previews use samples. Text entry, search, filtering and correction use preset values. The export cannot demonstrate live OCR performance, mobile responsiveness, service availability, storage location, access enforcement or database persistence. The verification queue is a separate prototype scenario. The files do not establish live synchronisation between roles.
 
@@ -715,7 +729,7 @@ The previous use case sent uploads straight to processing and treated an 8 m rea
 
 ### 8.5 Review record
 
-An AI-assisted comparison of the two exports in references 6 and 7 found the same visible text layers and navigation destinations across 123 frames reachable from the Site Staff register. Fourteen selected route checks found the expected saved connections. These are structural checks. They do not confirm clickable hit areas, visual alignment, user understanding or live application behaviour.
+The earlier comparison of references 6 and 7 covered 123 reachable frames and 14 selected routes. A subsequent AI-assisted review of the saved text and navigation in `Tiong Seng Contractors (2)(1).fig` informed Sections 5.3 and 7.4. These structural checks do not confirm clickable hit areas, visual alignment, user understanding or live application behaviour.
 
 | Check | Evidence and outcome |
 |---|---|
@@ -739,7 +753,7 @@ The following tasks are proposed for a teammate walkthrough. The expected result
 | Prevent double counting | Request a duplicate review and return to the register. | The tester finds the held DO, identifies the QS as reviewer and explains why it is excluded. |
 | Protect a draft | Start deletion, cancel, then repeat and confirm. | The draft survives cancellation and disappears after confirmation. The count updates correctly. |
 | Distinguish a partial delivery from an excess | Compare 80 m against a 100 m order, then open the separate quantity mismatch example with 80 m already verified and 30 m incoming. | The tester explains the 20 m projected balance in the first case and the 10 m excess in the second. The additional 30 m stays held. |
-| Trace an unresolved delivery | Find the missing-PO example using 18 Nov 2026 and compare it with the source. | The tester retrieves the correct row and explains why it is held. This currently fails the saved-state check. |
+| Trace an unresolved delivery | Find the missing-PO example using 18 Nov 2026 and compare it with the source. | The tester retrieves the correct row and explains why it is held. The saved filter now returns 1 of 1. Confirm this in presentation mode. |
 | Demonstrate the handoff | Follow the same intake into the QS view with Member 3. | Both users identify the same source, quantity and event history. Confirm the held quantity remains excluded from claims. |
 
 Record the reviewer, date, observed result, issue, action and retest outcome in `PeerReview_PehYee.md`. Keep the review open if a task fails or feedback is still outstanding.

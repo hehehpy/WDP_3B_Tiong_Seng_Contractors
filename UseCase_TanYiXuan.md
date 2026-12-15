@@ -8,7 +8,7 @@
 |---|---|
 | A — Business context | [Project information](#1-project-and-submission-information) · [Business problem](#2-overall-business-problem-and-user-needs) · [Group solution and individual scope](#3-proposed-group-solution-and-individual-scope) · [Actors](#4-actors-and-access-boundaries) · [Group journey](#5-end-to-end-group-user-journey) |
 | B — Individual specification | [Use case catalogue](#6-individual-use-case-catalogue) · [Detailed use cases](#7-detailed-individual-use-cases) · [Business rules](#8-business-rules-and-validation-matrix) · [Status lifecycle](#9-status-lifecycle-and-record-invariants) · [Individual journey](#10-detailed-individual-user-journey) · [Integration](#11-integration-contracts-and-handoffs) · [Demonstration data](#12-demonstration-dataset-and-calculation-checks) |
-| C — Design evidence | [Traceability and tests](#13-requirement-to-wireframe-traceability-and-acceptance-tests) · [Design evidence and AI record](#14-ai-collaboration-design-refinement-and-supporting-evidence) · [Self-check and peer review](#15-self-check-and-peer-review) · [Limitations](#16-assumptions-open-decisions-and-limitations) |
+| C — Design evidence | [Traceability and tests](#13-requirement-to-wireframe-traceability-and-acceptance-tests) · [Design evidence and AI record](#14-ai-collaboration-design-refinement-and-supporting-evidence) · [Self-check](#15-self-check-and-peer-review) · [Limitations](#16-assumptions-open-decisions-and-limitations) |
 | D — Conclusion | [Rubric alignment](#17-rubric-alignment-and-conclusion) · [Sources](#18-sources) |
 
 ---
@@ -803,9 +803,7 @@ The following checks are based on the supplied earlier recording and later refer
 
 ---
 
-## 15. Self-Check and Peer Review
-
-### 15.1 Self-Check
+## 15. Self-Check 
 
 The following review concerns the documentation and supplied prototype evidence; it does not establish successful live Figma execution.
 
@@ -816,13 +814,6 @@ The following review concerns the documentation and supplied prototype evidence;
 | Data consistency | Validation, calculations, status transitions and record protection rules are specified. |
 | Prototype alignment | Use cases are mapped to the V3.1 prototype scenarios; live interaction results are not yet verified. |
 | Integration | Dependencies between Procurement and other modules are identified. |
-
-### 15.2 Peer Review
-
-| Reviewer | Feedback | Refinement / Response |
-|---|---|---|
-| [Name] | [Actual feedback] | [Action taken] |
-| [Name] | [Actual feedback] | [Action taken] |
 
 ---
 

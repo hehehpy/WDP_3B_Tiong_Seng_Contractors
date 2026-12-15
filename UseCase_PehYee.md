@@ -8,7 +8,7 @@ Examples use synthetic delivery records.
 |---|---|
 | Project | Project 3B – Automated Delivery Order Verification and Progress Claim Reconciliation |
 | Company | Tiong Seng Contractors |
-| Feature Owner | Peh Yee (Member 2) |
+| Feature Owner | Ng Peh Yee (Member 2) |
 | Primary User | Site Staff |
 
 ### 1.1 Business Problem

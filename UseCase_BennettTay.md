@@ -468,19 +468,19 @@ The early sign-in frame established the entry point. During testing, the repair 
 
 | Early sign-in design | Original testing evidence |
 |---|---|
-| ![Early AC-01 sign-in from the archived design](BennettTay_evidence/01_figure002.png) | ![Figma error during the second repair attempt](BennettTay_evidence/02_figure006.webp) |
+| ![Early AC-01 sign-in from the archived design](<img width="2160" height="1350" alt="01_figure002" src="https://github.com/user-attachments/assets/bdf46ca5-15eb-432b-abab-d23e1581f99a" />) | ![Figma error during the second repair attempt](<img width="990" height="195" alt="02_figure006" src="https://github.com/user-attachments/assets/bac01bbc-bb58-496d-939a-0d750a474b4d" />) |
 
 ### Login errors
 
 The early prototype offered a separate error preview. The revised flow lets employees retry from the sign-in screen. Empty fields get individual messages. Incorrect credentials produce a general error without opening the employee register.
 
-![Invalid credentials and retry on the employee sign-in screen](BennettTay_evidence/03_figure015.png)
+![Invalid credentials and retry on the employee sign-in screen](<img width="1920" height="1170" alt="03_figure015" src="https://github.com/user-attachments/assets/4b094b19-165a-4a3d-b4f6-8fbef802a4f3" />)
 
 ### Duplicate ID
 
 When Ryan enters EMP-1001 for Aaron, the system must protect Daniel Tan’s existing record. The duplicate warning at frame 219:9137 lets Ryan correct the ID to EMP-1009. The register at 219:7079 then shows one new employee.
 
-![Duplicate employee ID rejected before creation](BennettTay_evidence/04_figure018.png)
+![Duplicate employee ID rejected before creation](<img width="1920" height="1170" alt="04_figure018" src="https://github.com/user-attachments/assets/408fbd00-ee19-460e-ba07-c3d1f27c920f" />)
 
 ### Role replacement
 
@@ -488,7 +488,7 @@ A role name alone does not show what changes. The revised preview shows that Aar
 
 | Before reassignment | Proposed permissions |
 |---|---|
-| ![Site Staff can submit deliveries](BennettTay_evidence/05_figure020.png) | ![QS can review deliveries but cannot submit them](BennettTay_evidence/06_figure021.png) |
+| ![Site Staff can submit deliveries](<img width="1920" height="1170" alt="05_figure020" src="https://github.com/user-attachments/assets/fd8908ef-e299-4cfb-823e-dd86c5bb83ff" />) | ![QS can review deliveries but cannot submit them](<img width="1920" height="1170" alt="06_figure021" src="https://github.com/user-attachments/assets/2e07e513-698b-4352-96b5-d8c3270b4e7e" />) |
 
 ### Deletion evidence
 
@@ -496,7 +496,7 @@ Deactivation preserves earlier contributions. Permanent deletion is reserved for
 
 | Version 11 | First revision |
 |---|---|
-| ![Earlier suspension confirmation](BennettTay_evidence/07_figure029.png) | ![Added reason field with an incorrect Site Staff label](BennettTay_evidence/08_figure030.png) |
+| ![Earlier suspension confirmation](<img width="2560" height="1560" alt="07_figure029" src="https://github.com/user-attachments/assets/691cd5ea-a0b5-4c3c-beab-fee3249d96dc" />) | ![Added reason field with an incorrect Site Staff label](<img width="1792" height="1092" alt="08_figure030" src="https://github.com/user-attachments/assets/5bc5e26f-775e-461a-9892-b283d0fbc059" />) |
 
 Adding a reason improved the audit trail, but the revised dialog showed Site Staff for a QS. That error prompted a second check across the entire return journey.
 
@@ -506,9 +506,9 @@ These comparisons use reconstructed views of saved Figma layers from Final and F
 
 | Before | After |
 |---|---|
-| ![Reactivation incorrectly offers Site Staff permissions](BennettTay_evidence/09_figure034.png) | ![Repaired review shows QS permissions](BennettTay_evidence/10_figure051.png) |
+| ![Reactivation incorrectly offers Site Staff permissions](<img width="1792" height="1092" alt="09_figure034" src="https://github.com/user-attachments/assets/4be6bd3a-ea4d-4e03-a447-4a91833ab4d3" />) | ![Repaired review shows QS permissions](<img width="2048" height="1248" alt="10_figure051" src="https://github.com/user-attachments/assets/b1513b91-d792-4193-9c30-b3d3dbea0da8" />) |
 | Ryan could confirm submission rights for a QS. | Delivery Orders are view-only. The same QS role appears in the review, receipt and reopened account. |
-| ![Failed eligibility check without a clear return route](BennettTay_evidence/11_figure047.png) | ![Return to inactive employee after failed deletion](BennettTay_evidence/12_figure053.png) |
+| ![Failed eligibility check without a clear return route](<img width="1792" height="1092" alt="11_figure047" src="https://github.com/user-attachments/assets/9885de32-d366-44c2-aeee-f207cc451097" />) | ![Return to inactive employee after failed deletion](<img width="2048" height="1248" alt="12_figure053" src="https://github.com/user-attachments/assets/4dd370cb-ca2d-415e-b4a5-aa211df87889" />) |
 | The blocked deletion left Ryan unable to inspect Chloe’s account. | Ryan can return to the inactive account. One linked record prevents deletion and the history contains no deletion event. |
 
 **Why the history changed.** A reference to a receipt made it hard to explain a return later. The two revised QS examples display both reasons in the activity history. The exact pairs appear in section 10.

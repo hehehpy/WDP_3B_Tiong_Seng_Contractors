@@ -7,7 +7,7 @@
 | Project | 3B · Automated Delivery Order Verification and Progress Claim Reconciliation |
 | Client | Tiong Seng Contractors |
 | Feature owner | Bennett Tay · Member 5 · Week 9 proposal |
-| Primary actors | Employees sign in. The Administrator manages accounts and assignments. |
+| Primary actors | Administrator. Employees sign in. The Administrator manages accounts and assignments. |
 | Business roles | Procurement, Site Staff, Quantity Surveyor and Project Manager |
 | Supporting services | Authentication, access control and activity history |
 | Objective | Give employees the access their current duties require while keeping earlier work traceable. |

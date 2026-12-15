@@ -1,6 +1,6 @@
 # Use Case — Progress Claim & Reconciliation Management
 
-**Owner:** Addrick Tan Kai Jie (Member 4)  
+**Owner:** Addrick Tan (Member 4)  
 **Project:** Project 3B — Tiong Seng Contractors  
 **Prototype:** [Integrated Figma](https://www.figma.com/design/h4OK3DoSxOAJfukowXnRjL/)
 

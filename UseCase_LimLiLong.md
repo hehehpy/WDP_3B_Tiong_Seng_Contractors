@@ -403,9 +403,7 @@ Build examples with clearly labelled independent synthetic data. Avoid inventing
 
 *Figure 18: Refined unsupported-correction outcome, retained On Hold instead of accepting the proposed quantity.*
 
-### 12.3 Prompt-and-refinement record (traceable excerpts)
-
-The excerpts below are from the recorded design-review conversation and the preserved targeted Figma patch specification. They are representative instructions and revision requests, **not fabricated claims about an unavailable first-generation prompt**.
+### 12.3 Prompt-and-refinement record
 
 | Stage | Recorded design input / prompt excerpt | What was examined and changed | Result or limit |
 |---|---|---|---|

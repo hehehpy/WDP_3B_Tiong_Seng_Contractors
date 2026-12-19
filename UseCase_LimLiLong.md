@@ -367,8 +367,7 @@ This is the current refined structured specification. It is not presented as the
 
 ## 12. AI collaboration and critical refinement
 
-**AI tool:** ChatGPT assisted analysis and drafting of the use case, critique of Figma flows, generation of targeted Figma development plugins and interpretation of the native audit reports. Figma was used for the editable prototype and native plugin execution. The student provided screenshots, requested refinements and ran native plugins.
-
+**AI tool:** ChatGPT assisted analysis and drafting of the use case, critique of Figma flows, generation of targeted Figma development plugins and interpretation of the native audit reports. Figma was used for the editable prototype and native plugin execution.
 | Earlier issue / AI suggestion | Critical refinement made in Version 11 | Reason |
 |---|---|---|
 | Reference matching and candidate rejection were conflated with failed verification. | Search and comparison separated; rejection remains On Hold and has its own history. | Avoids falsely implying checks were performed. |

@@ -428,15 +428,255 @@ Build examples with clearly labelled independent synthetic data. Avoid inventing
 
 **Visual-evidence boundary:** These screenshots show how specific Figma screens changed across the exported iterations. They do **not** demonstrate that a database, OCR engine, live approval service or real receiving documents were implemented and tested.
 
-### 12.3 Prompt-and-refinement record
+### 12.3 Original prompts used and refinement records
 
-| Stage | Recorded design input / prompt excerpt | What was examined and changed | Result or limit |
+This section uses actual text. The text in each quoted block below is transcribed **verbatim**. Where a prompt was longer, the block is clearly labelled **verbatim excerpt** rather than falsely presented as the complete prompt. The complete preserved **V8.1 targeted patch prompt** is reproduced in **Appendix A** within this same Markdown document.
+
+#### 12.3.1 Recorded stage — Strengthening the DO–PO verification rules
+
+**Original prompt source:**, *FINAL MEMBER 3 REFINEMENT — IMPLEMENT ALL 13 CHANGES ACROSS EVERY AFFECTED FRAME*.
+
+**Original prompt used (verbatim excerpt):**
+
+```text
+## CHANGE 2 — EXPAND AUTOMATIC DO–PO VERIFICATION
+
+Implement the following verification logic conceptually in the Member 3 prototype:
+
+**PO Reference → Supplier → PO Line-item Material → Unit → Cumulative Quantity → Duplicate Detection**
+
+### Requirements
+
+1. Identify the correct PO using the reference or supported fallback information.
+2. Confirm supplier consistency.
+3. Match materials against the appropriate PO line item.
+4. Check measurement units.
+5. Calculate previously verified + incoming quantity against the matching PO line's ordered quantity.
+6. Detect potential duplicate submissions.
+
+Support:
+
+- One PO containing multiple materials.
+- One PO receiving multiple legitimate partial deliveries.
+- Missing or unreliable PO numbers.
+- Materials that differ despite a matching PO number.
+- Quantity exceeding the remaining balance.
+- Multiple simultaneous failed checks.
+- Duplicate submissions requiring human judgment.
+
+A matching PO number alone must never automatically count as successful verification.
+
+The order above describes the check sequence, but the system should report all applicable failures rather than hiding later checks after the first mismatch.
+
+When no matching PO line item exists, do not use an unrelated PO line's quantity as the basis for approval.
+
+Reuse the existing discrepancy-handling workflow wherever practical.
+```
+
+**My evaluation:** A matching PO number does not establish that the supplier, material, unit, cumulative quantity and duplicate checks also pass. Automatically approving a match without checking the other fields could cause an incorrect verified quantity.
+
+**Refinement/result:** The Member 3 Use Case formalises all six checks and the Version 11 wireframe separates PO association from final verification. When a genuinely separate delivery is recognised, cumulative quantity is still checked. See Figures 2–6 and the before/after **Comparison 4** in Section 12.2.
+
+**Decision:** Accepted the six-check workflow and modified the investigation logic to retain multiple independent error states.
+
+#### 12.3.2 Recorded stage — Removing unnecessary approval steps
+
+**Original prompt source:** 13-change prompt.
+
+**Original prompt used (verbatim excerpt):**
+
+```text
+## CHANGE 5 — REMOVE THE SECOND MANUAL VERIFICATION APPROVAL
+
+The current workflow can require:
+
+QS confirms PO → System re-verifies → Re-verification Result → QS clicks Confirm Verification again → Discrepancy Resolved.
+
+This is unnecessarily repetitive.
+
+### Replace it with:
+
+QS confirms evidence-supported PO association → System automatically re-runs verification.
+
+If all checks pass:
+
+- Mark the DO Verified.
+- Mark the discrepancy case Resolved when appropriate.
+- Record the results and transition.
+- Navigate directly to Discrepancy Resolved.
+```
+
+**My evaluation:** The earlier extra QS confirmation step made routine verification repetitive and confused the boundary between a QS investigation decision and the system's re-verification process.
+
+**Refinement/result:** The QS confirms supported association or evidence; the system is represented as re-running the remaining checks. A rejected candidate is kept On Hold rather than being treated as a verification failure. See **Comparison 1** and the PO investigation figures.
+
+**Decision:** Removed an unnecessary second approval concept while preserving controlled critical PM approvals.
+
+#### 12.3.3 Recorded stage — Fixing prototype navigation and obsolete screens
+
+**Original prompt source:**, *MEMBER 3 — FINAL WIREFRAME REFINEMENT, PROTOTYPE ANIMATIONS & LEGACY SCREEN REPLACEMENT*.
+
+**Original prompt used (verbatim excerpt):**
+
+```text
+### Main objective
+
+Make Member 3's wireframe complete and suitable for a distinction-level Week 9 submission by:
+
+1. Completing the discrepancy-resolution workflow.
+2. Correcting role and status inconsistencies.
+3. Checking all CRUD interactions.
+4. Adding appropriate Figma prototype animations.
+5. Fixing broken or missing navigation connections.
+6. Removing superseded Member 3 frames so only the current version of each intended screen exists.
+7. Preserving the shared design system and the other four members' work.
+
+Do not unnecessarily redesign the existing interface.
+```
+
+**Additional original prompt used (verbatim excerpt, same source):**
+
+```text
+### Important animation rules
+
+1. Preserve all functional prototype links.
+2. Use Smart Animate only where corresponding layers are compatible.
+3. Do not create unnecessary duplicate frames just to show a small animation.
+4. Use overlays for simple confirmations and messages.
+5. The Back and Cancel actions must return to the correct state.
+6. Do not automatically navigate away from important errors before the user reads them.
+7. Do not create fake live-loading percentages or misleading real-time data.
+8. Avoid animation that makes users wait unnecessarily.
+9. Prefer clarity, consistency and accessibility over visual effects.
+```
+
+**My evaluation:** Having all the necessary screens is insufficient when actions lead to obsolete frames, when a user cannot return from a confirmation, or when the same state is duplicated without a distinct purpose.
+
+**Refinement/result:** Later versions used clearer primary actions, preserved draft context and separated demonstration routes from ordinary QS controls. The prompt specifically requires checking existing prototype interactions before removing any frames. **Comparison 2** demonstrates a saved-draft action preserved from Version 7 to Version 11.
+
+**Decision:** Accepted the navigation and consistency improvements. **Limit:** The exported images show screen states; a full native Figma Present-mode test still needs to be performed by the team.
+
+#### 12.3.4 Recorded stage — Correcting contradictory resolved statuses
+
+**Original prompt source:**, *MEMBER 3 — FINAL SIX CORRECTIONS & STRICT FIGMA VERIFICATION*.
+
+**Original prompt used (verbatim excerpt):**
+
+```text
+# FIX 1 — PO MATCH RESOLVED STILL SHOWS AN UNCONFIRMED PO
+
+### Primary affected frame
+
+`Quantity Surveyor · PO Match · Discrepancy Resolved`
+
+### Existing contradiction
+
+The screen displays:
+
+Case Status: Resolved
+
+DO Verification Status: Verified
+
+But the Case Overview or supporting evidence still says:
+
+PO: Not confirmed
+
+Missing or unreliable PO reference
+
+This is incorrect for the current resolved state.
+```
+
+**My evaluation:** A resolved and Verified record cannot still show *PO not confirmed* as its current association status. Historical records can retain the original problem, but the current state must clearly show the confirmed association.
+
+**Refinement/result:** The later PO comparison and result screens distinguish original DO references, proposed candidates, confirmed associations, rejected candidates, and the re-verification outcome. See Figures 2–4 and **Comparison 1**.
+
+**Decision:** Accepted the correction of inconsistent status language and kept original evidence separately for audit purposes.
+
+#### 12.3.5 Recorded stage — Removing redundant Keep on Hold decisions
+
+**Original prompt source:**, *MEMBER 3 — FINAL UX REFINEMENT, REQUEST WORKFLOWS, CONSISTENT SPACING & PROTOTYPE QA*.
+
+**Original prompt used (verbatim excerpt):**
+
+```text
+## CHANGE 1 — Remove redundant Keep on Hold decision branches
+
+The system already places discrepant DOs On Hold automatically.
+
+A normal QS investigation should not require a separate Keep on Hold decision merely to maintain the same status.
+
+Inspect all Missing PO, Possible Duplicate and Quantity Mismatch investigations.
+
+Where Keep on Hold does not create a meaningful additional business outcome:
+
+- Remove the redundant decision-selection option.
+- Remove its unnecessary Submit Decision path.
+- Remove any standalone Recorded Decision screens that exist only for this redundant action.
+- Keep Save Draft for unfinished investigations.
+- Preserve the automatic On Hold status.
+- Preserve legitimate audit records and historical scenarios.
+- Maintain the ability to return to Needs Review and resume investigation.
+
+Do not remove a formal hold approval if it is explicitly required by an established business rule.
+```
+
+**My evaluation:** A separate action whose only effect is to retain an already-On-Hold case makes the QS process longer without providing a useful decision.
+
+**Refinement/result:** The updated design preserves the original On Hold reason and uses Save Draft / clarification when investigation is not complete, rather than requiring a redundant hold decision. Compare the original and saved PO investigation screens in **Comparison 2**.
+
+**Decision:** Removed the redundant interaction concept while preserving genuine unresolved or manually flagged cases.
+
+#### 12.3.6 Recorded stage — Correcting candidate rejection, drafts and unsupported quantity changes
+
+**Original prompt source:** reproduced **in full in Appendix A** below.
+
+**Direct original excerpts:**
+
+```text
+### FIX 2 — Candidate rejection is not failed re-verification (P0)
+
+**Source:** `Quantity Surveyor · PO Match · Confirm Candidate PO` (`354:2043`). The visible `Reject candidate` button currently leads directly to `Quantity Surveyor · PO Match · Re-verification Failed` (`354:2202`). No re-verification occurs merely because QS rejects a candidate.
+```
+
+```text
+### FIX 3 — Original-DO evidence and the 30 m → 20 m correction (P0)
+
+**Sources:** `Quantity Surveyor · Delivery Quantity Mismatch` (`28:2050`), `Quantity Surveyor · Investigation Draft · Quantity Mismatch` (`326:3184`), `Quantity Surveyor · Investigation Notes Updated · Quantity Mismatch` (`326:3239`), `Quantity Surveyor · Quantity Mismatch · Review Corrected Evidence` (`354:2414`), and `Quantity Surveyor · Quantity Mismatch · Re-verification Result` (`354:2467`). PDF pages 299 and 467–468 show a 30 m submitted quantity, a 20 m claimed correction based on synthetic supplier clarification, and a Verified result even though the sample source file is unavailable.
+```
+
+**My evaluation:** These are substantive business-rule defects, not merely stylistic weaknesses. A candidate rejection isn't a completed verification run, and an explanation without corroborating receiving evidence isn't sufficient to reduce the delivered quantity.
+
+**Refinement/result:** Version 11 displays **Candidate Rejected / On Hold** (Comparison 1), preserves **Find Matching PO** on saved drafts (Comparison 2), and retains the original reported **30 m** while a proposed **20 m** remains unaccepted without evidence (Comparison 3). Duplicate evidence is clearly separated into alternatives (Comparison 4).
+
+**Decision:** Accepted corrected navigation and candidate-status logic; rejected the earlier unsupported 30 m → 20 m acceptance.
+
+#### 12.3.7 Direct traceability: prompt → earlier output → revision
+
+| Prompt evidence | Earlier rendered output | Final refined output  | Student evaluation and decision |
 |---|---|---|---|
-| **Review the interface before changing it** | User instruction: **"understand how each button is connect and what each frame is for"** and assess the screens from the QS perspective. | Inspected button purpose, redundant demo shortcuts, draft variants, navigation and prototype destinations before requesting changes. | Clarified action hierarchy; saved-draft actions and appropriate return paths remained accessible. |
-| **Targeted V8.1 patch** | Preserved V8.1 patch excerpts: **"No re-verification occurs merely because QS rejects a candidate."** and **"Verify the `Find Matching PO` and `Request PO Clarification` actions remain available"** on PO investigation variants (see the retained `Member3_V8_1_Targeted_Figma_Patch.md` development artifact). | Compared earlier incorrect states with intended PO rejection and saved-draft behaviours. | Version 11 includes independent candidate rejection, continued On Hold and consistent draft actions. |
-| **Quantity evidence challenge** | User requested that the uploaded DO photograph be shown beside the extracted value so QS can cross-check it, instead of immediately requesting another document. | Evaluated whether the original signed quantity or OCR extraction was actually incorrect; distinguished a recording mistake from genuine excess. | Updated the design to avoid unsupported acceptance. Where the original photo is unavailable in synthetic data, the screen states this limitation. |
-| **Duplicate and PM-approval clarification** | User questioned why duplicate overrides all needed PM approval and why a proposed change from 80 m to 90 m appeared without context. | Separated routine duplicate confirmation/document replacement from material changes to a previously verified DO. | QS resolves routine cases; significant verified-record changes require a supported proposal and PM decision. |
-| **Final V10.1 correction** | Targeted review identified rejection screens with approval-specific wording and a return/re-delivery flow showing only pending evidence. | Requested rejection-specific messages and a clearly hypothetical supported-evidence branch without inventing client rules. | Version 11 shows corrected PM rejection text and distinct return/re-delivery example states. |
+| V8.1 **FIX 2** — distinguish candidate rejection from failed verification | **Comparison 1:** p.408, `<img width="1920" height="1080" alt="before-v7-po-candidate-rejection" src="https://github.com/user-attachments/assets/faaa8eea-f712-4805-ba9c-c752ea6c30d0" />
+` | p.434, `<img width="1920" height="1080" alt="after-v11-po-candidate-rejection" src="https://github.com/user-attachments/assets/c1181406-ae28-45ee-8281-4cc927c2fe74" />
+` | Rejection remains On Hold, no verification falsely recorded. **Accepted** |
+| V8.1 review of draft actions;  navigation objectives | **Comparison 2:** p.216, `<img width="1920" height="1080" alt="before-v7-saved-po-investigation" src="https://github.com/user-attachments/assets/451cecbe-8906-42ee-af91-9e3db8a30d59" />
+` | p.235, `<img width="1920" height="1080" alt="after-v11-saved-po-investigation" src="https://github.com/user-attachments/assets/421584c0-a1a0-4bff-b405-0dd10108e28e" />
+` | PO search and clarification actions remain available. **Accepted** |
+| V8.1 **FIX 3** — original DO evidence and proposed quantity correction | **Comparison 3:** p.432, `<img width="1920" height="1080" alt="before-v7-quantity-correction" src="https://github.com/user-attachments/assets/3e2f0348-0aaa-48bd-9feb-8db0b67e3713" />
+` | p.460, `<img width="1920" height="1080" alt="after-v11-quantity-correction" src="https://github.com/user-attachments/assets/bb9bf372-ed45-43f9-aa90-29bb0129353c" />
+` | Retain original 30 m, require evidence, remain On Hold. **Rejected earlier acceptance** |
+| 13-change prompt's six checks and context-sensitive duplicate evidence | **Comparison 4:** p.409, `<img width="1920" height="1080" alt="before-v7-duplicate-evidence" src="https://github.com/user-attachments/assets/42a57c35-9750-4786-aa79-43f53d9221da" />
+` | p.435, `<img width="1920" height="1080" alt="after-v11-duplicate-evidence" src="https://github.com/user-attachments/assets/531990a5-2c49-440b-9f55-7b198422e342" />
+` | Separate evidence alternatives; check 60 m excess. **Modified** |
+
+The actual **image pairs appear directly above in Section 12.2**. Links in this table use their exact screenshot basenames for traceability;
+
+#### 12.3.8 What I accepted, modified and rejected
+
+- **Accepted:** Structured six-field verification logic, clearer QS case states, saved-draft continuity, navigation quality checks and role-restricted critical approvals.
+- **Modified:** PO association and duplicate flows so that resolving a single warning does not bypass another failed check. Made buttons depend on the actual investigation state.
+- **Rejected:** The earlier unsupported quantity correction, misleading re-verification failure after a candidate rejection, redundant Keep on Hold decisions and double-counting a repeated DO.
+- **How I validated design changes:** Compared exact Version 7/Version 11 exported screenshots and inspected a scoped JSON reaction audit. I did not present synthetic examples as genuine receiving documents or claim production verification.
+
+**Record limitation:** Full original prompts preserved in the historic `Pasted text` files were longer than the excerpts reproduced here. The excerpts are original wording, with filename and heading recorded. **Appendix A contains the complete preserved V8.1 targeted patch prompt.** The exact first-generation prompt and first generated Figma output remain unverified.
 
 
 ### 12.4 Self-check of the refined design
@@ -465,3 +705,118 @@ Build examples with clearly labelled independent synthetic data. Avoid inventing
 6. **Figma.** *Tiong Seng Contractors — Version 11* (`Tiong Seng Contractors version 11(1).fig`; `Tiong Seng Contractors 3(1).pdf`). Interactive wireframe, screen states and screenshots. [View Figma project](https://www.figma.com/design/h4OK3DoSxOAJfukowXnRjL/Tiong-Seng-Contractors?node-id=0-1).
 7. **Figma prototype audit.** *Member3_V8_Actual_Figma_Audit version 4(1).json*. Read-only prototype reaction and destination inventory. This audit covers a scoped set of frames, not the complete integrated prototype.
 8. **OpenAI.** (2026). *ChatGPT*. https://chatgpt.com/. Used as an AI-assisted drafting and critical-review tool for use-case writing and prototype refinement; not a primary source for client requirements.
+
+
+## Appendix A — Full original V8.1 Figma refinement prompt
+
+**Source:** `Member3_V8_1_Targeted_Figma_Patch.md` — recovered original file, included here in full as an archival source. It is a later refinement prompt, not the original first-generation input.
+
+````markdown
+# Tiong Seng Contractors — Member 3 V8.1 Targeted Figma Patch
+
+## Mandate
+Apply a **minimal, safe patch** to the existing Version 8 native Figma design, grounded in `Member3_V8_Actual_Figma_Audit version 2.json` and `Tiong Seng Contractors version 1.pdf` (655 pages). **Do not rebuild, restyle or reorganise the entire integrated file.** Inspect current native Figma node IDs, visibility, interactions and frame content *before* making any change. Create a saved V8 checkpoint.
+
+**Authorised editing scope:** Quantity Surveyor / Member 3 verification and investigation frames, plus **only** the Member 3 critical-approval sections of Project Manager frames. You may inspect but **must not edit** Member 1 PO Management, Member 2 Site Staff/AI Extraction, Member 4 Claims, Member 5 Authentication/User Access, or unrelated Project Manager sections. Do not alter shared components globally. If an update requires another member's screen, report the handoff and leave it untouched.
+
+## Phase 1 — Read-only preflight and route inventory
+
+1. Compare this JSON audit to **the actual current native Figma file**. The audit represents 111 inspected frames, 779 connected layers, 188 *potential* unlinked controls, **zero missing destination IDs**, and **three frames without incoming links or a flow start**. The 188 potential controls are **not automatically 188 defects**: distinguish active controls from active tabs, labels, disabled controls and hidden demo actions.
+2. For each frame to be patched, record the exact full layer name and node ID, inbound links, visible buttons, button destinations, transitions, notes, and any saved-draft/resumed variants. Test the QS user path before editing.
+3. Do not delete a frame because it looks similar to another frame. `Open`, `Investigating`, `Saved Draft`, `Awaiting Evidence`, `Approved`, `Rejected` and `Resolved` may be distinct legitimate states.
+4. Maintain the existing working PO search and selection, duplicate decisions, routine replacement, draft CRUD, PM approval paths, audit history and original-source preservation.
+
+## Phase 2 — Required targeted repairs
+
+### FIX 1 — Incorrect original-document destination (P0)
+
+**Source:** `Project Manager · Delivery Quantity Mismatch` (node `28:543`). The visible `View original document` action currently navigates to `Project Manager · Verified Delivery` (`1:4961`). That is semantically wrong for an On Hold quantity discrepancy.
+
+- Change only this action's destination to the **appropriate same-role, read-only original DO document view**, following the pattern already used by `Project Manager · PO Match Needs Review` and `Project Manager · Possible Duplicate Delivery Order` (both navigate to `Project Manager · Sample Delivery Order`). Verify that the destination truly corresponds to the relevant source/document sample; if not, provide a correctly labelled, synthetic document placeholder inside the authorised Member 3-related PM area.
+- Preserve the existing status `On Hold`; do not navigate to Verified or imply acceptance.
+- Verify the document view's Back/Close path returns to the correct quantity investigation. Avoid introducing source-edit permissions.
+
+### FIX 2 — Candidate rejection is not failed re-verification (P0)
+
+**Source:** `Quantity Surveyor · PO Match · Confirm Candidate PO` (`354:2043`). The visible `Reject candidate` button currently leads directly to `Quantity Surveyor · PO Match · Re-verification Failed` (`354:2202`). No re-verification occurs merely because QS rejects a candidate.
+
+- For the reject action, create or repurpose a **Candidate Rejected — On Hold** result showing the rejected PO, QS reason, original DO reference unchanged, no quantity accepted, and next actions (`Search another PO`, `Request Clarification`, `Return to Needs Review`). Only create a new frame if the existing one is needed for a *real* failed verification path.
+- Retain the actual failed-check demo in `Member 3 · Prototype Tests`, without misleadingly exposing it as the outcome of a candidate rejection.
+- Align the relevant audit-history event with **Candidate rejected / PO association unconfirmed**, not `Re-verification failed` or `clarification requested` unless those actions actually occurred.
+
+### FIX 3 — Original-DO evidence and the 30 m → 20 m correction (P0)
+
+**Sources:** `Quantity Surveyor · Delivery Quantity Mismatch` (`28:2050`), `Quantity Surveyor · Investigation Draft · Quantity Mismatch` (`326:3184`), `Quantity Surveyor · Investigation Notes Updated · Quantity Mismatch` (`326:3239`), `Quantity Surveyor · Quantity Mismatch · Review Corrected Evidence` (`354:2414`), and `Quantity Surveyor · Quantity Mismatch · Re-verification Result` (`354:2467`). PDF pages 299 and 467–468 show a 30 m submitted quantity, a 20 m claimed correction based on synthetic supplier clarification, and a Verified result even though the sample source file is unavailable.
+
+- Where a supplied signed DO sample **actually exists**, show a visible read-only source-image preview or thumbnail next to the submitted/extracted value, with an Open/Zoom action; reuse the correct source sample. Do not invent that a source image is available when it is not.
+- When no source image exists in the supplied demonstration, show a clear `Synthetic sample / Original image not supplied` placeholder. Do not silently claim the photo proves a correction.
+- Separate **(A)** an OCR/transcription correction where the signed DO itself visibly supports the corrected value, from **(B)** a genuine 30 m physical delivery against a 20 m PO balance.
+- In case A, show `original source value`, `AI extracted value`, `corrected working value`, `QS reason`, `evidence`, and successful re-verification only if the evidence actually supports the value. Keep an audit trail.
+- In case B, keep 30 m as the physical delivery and the 10 m excess On Hold. A phone call or unsupported supplier statement alone must not turn 30 m into 20 m. Route a genuine exception through the existing PM-approval/authorised PO amendment process.
+- Preserve an **independent synthetic resolved demo** only if the evidence is explicitly described as a simulated corrected signed DO or receiving confirmation that really supports 20 m. If the sample has no such evidence, modify the outcome to `Awaiting Evidence / On Hold` instead of Verified. Do not falsify supplied documents or silently change record facts.
+- Apply a consistent evidence-preview pattern in **PO Match** and **Possible Duplicate** only where a corresponding original source actually exists. Preserve notes, tabs and draft actions.
+
+### FIX 4 — Three unlinked legacy audit-history frames (P1)
+
+The JSON reports zero incoming links and no flow start for:
+
+1. `Member 3 · Discrepancy Audit History · PO Match · Keep on hold` (`326:2569`)
+2. `Member 3 · Discrepancy Audit History · Duplicate · Keep on hold` (`326:3070`)
+3. `Member 3 · Discrepancy Audit History · Quantity Mismatch · Keep on hold` (`326:3571`)
+
+- Check their actual contents and outgoing links against the current `Open`, `Awaiting Evidence`, `On Hold`, `Resolved` and request-recorded history views.
+- If they are superseded by current automatic On Hold statuses, **report them as recommended archive candidates by full name and ID**, and keep them out of the active demo area. **Do not permanently delete without user approval.**
+- If they contain a unique needed history event, wire a contextually correct incoming path instead; do not add random links merely to reduce the orphan count.
+
+### FIX 5 — PM approval reason and limited permissions (P1)
+
+**Source:** `Project Manager · Critical Approval · Overdelivery Details` (`559:3200`) and corresponding `Duplicate Override Details`, `Verified DO Correction Details` and `Overdelivery · 60 m Details` frames. PDF page 57 currently displays both an example approve reason and an example reject reason together as static text.
+
+- On each PM approval detail view, show **one clearly labelled decision-reason input** or a credible clickable prototype sequence representing entering an actual reason. Require a reason for both Approve and Reject; demonstrate an empty-reason validation state where practical.
+- Only enable the authorised Approve/Reject outcome after reason validation. Preserve the record, QS recommendation, PM identity, decision, time and audit history.
+- PM approval must not edit DO/PO fields or automatically mark an overdelivery as Verified. Keep remaining PO/contract conditions On Hold when applicable.
+- **Do not edit Member 5's `User Access` frames.** Instead report the specific integration dependency: its PM role wording currently says View/View & Export, but Member 3 critical-approval actions require a narrow `Approve/Reject assigned critical DO–PO requests` permission.
+
+### FIX 6 — Small but important screen-state consistency (P1)
+
+- Verify the `Find Matching PO` and `Request PO Clarification` actions remain available on `Quantity Surveyor · PO Match Needs Review`, `Quantity Surveyor · Investigation Draft · PO Match` and `Quantity Surveyor · Investigation Notes Updated · PO Match`.
+- Verify `Compare available evidence` and the secondary evidence-request action remain available on Open, Saved Draft and Notes Updated duplicate states.
+- Verify `Review supported correction`, `Request Quantity Clarification` and `Request PM Approval · genuine overdelivery` remain available on Open, Saved Draft and Notes Updated quantity states.
+- **Do not recreate existing working buttons.** Repair only a proven inconsistent/missing variant. Preserve the separate Delete Draft confirmation.
+- Hidden demo actions and hidden `Edit notes` layers need not be connected visibly. If cleanup helps, leave them hidden or move authorised demo shortcuts to `Member 3 · Prototype Tests`, preserving working test paths.
+
+### OPTIONAL (P2) — Return/re-delivery clarity without scope creep
+
+PDF page 304 contains `Return or Re-delivery Needs Review` with little evidence for QS. If this is an intended Member 3 workflow, add a concise case detail or link showing original DO, return/redelivery reference, net accepted quantity and evidence, and retain On Hold until resolved. If this page belongs to Member 2, **do not edit it**: list the minimum QS handoff requirement instead. Do not create multiple unnecessary frames.
+
+## Phase 3 — Visual spacing and usability checks
+
+- Preserve the Tiong Seng navy sidebar, blue primary buttons, type hierarchy and existing dimensions.
+- Use consistent main-content left/right margins across affected frames. Align page heading, summary/status card, evidence cards, notes, and action row.
+- Apply an 8/16/24/32 px spacing system: ~8 px label-value, 16 px sibling controls, 24 px inner groups, 32 px major sections as appropriate. **Equal hierarchy = equal X/Y gaps**; not every unrelated gap must be numerically identical.
+- Prefer a single primary action per state; secondary clarification, draft and navigation controls should not visually compete. No overflow, clipping, misaligned cards or off-frame buttons.
+- For each changed frame, measure X/Y positions, horizontal margins and representative vertical gaps. Maintain equivalent spacing in Saved Draft/Updated Notes/Resolved variants.
+
+## Phase 4 — Rewire, animate and actually test
+
+- Before editing any relevant source or destination, capture its original node ID, inbound/outbound edges, action type, trigger, and transition. Preserve node IDs where possible.
+- Add Figma prototype interactions for every newly introduced active button, modal, back arrow and result state. Use the existing animation convention (currently many main-content transitions use ~180–220 ms dissolve); preserve any Back/Close behaviour.
+- Do not claim all 188 potential unlinked controls are defects. Do not claim zero missing destinations means zero wrong destinations.
+- Test the **actual native prototype** from a QS entry point for: PO suggestion → search → compare → confirm; candidate rejection → On Hold (without fake rerun); PO clarification; quantity signed-source cross-check; true overdelivery → PM request → PM Approve/Reject → QS sees result; duplicate → confirm, separate delivery, routine replacement or critical correction; save/edit/reopen/delete draft; audit history; PM document view.
+- Confirm no changed button points to a wrong role's view, a Verified screen for an unresolved DO, an obsolete frame or a missing destination. Check proper status and quantity outcomes and preserved original source data.
+- Record PASS, FAIL or BLOCKED for each test; a static PDF screenshot is not a prototype interaction test.
+
+## Phase 5 — Required patch report and stop rules
+
+Return:
+
+1. **Exact edited frames** — full native Figma layer name, node ID, what changed, why, prototype destination and transition.
+2. **Exact new frames** — only if necessary, with entry/exit links and reason they cannot be consolidated.
+3. **Orphan/obsolete frames** — full names, IDs, Keep/Archive/Remove recommendation, and whether user approval is still required. Do not permanently delete without approval.
+4. **Scope proof** — confirm Members 1, 2, 4, 5 and unrelated PM features unchanged; document the separate Member 5 permissions handoff.
+5. **Measured layout audit** — alignment/margins/vertical gaps for each modified state.
+6. **Native prototype test matrix** — scenario, start frame, action, destination, expected status, actual status, animation and PASS/FAIL/BLOCKED.
+7. **Outstanding issues** — especially when a source document is unavailable or a decision requires an unconfirmed business rule.
+
+**Stop and ask the user** before any destructive deletion, any change outside authorised scope, any change to verified business quantities without supporting evidence, or when an existing connection/frame purpose cannot be established. Otherwise implement only the grounded, scoped repairs above. Do not declare V8.1 complete until the native prototype has been checked.
+````

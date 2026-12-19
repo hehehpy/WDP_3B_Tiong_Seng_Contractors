@@ -654,17 +654,17 @@ Do not remove a formal hold approval if it is explicitly required by an establis
 
 | Prompt evidence | Earlier rendered output | Final refined output  | Student evaluation and decision |
 |---|---|---|---|
-| V8.1 **FIX 2** — distinguish candidate rejection from failed verification | **Comparison 1:** p.408, `<img width="1920" height="1080" alt="before-v7-po-candidate-rejection" src="https://github.com/user-attachments/assets/faaa8eea-f712-4805-ba9c-c752ea6c30d0" />
-` | p.434, `<img width="1920" height="1080" alt="after-v11-po-candidate-rejection" src="https://github.com/user-attachments/assets/c1181406-ae28-45ee-8281-4cc927c2fe74" />
+| V8.1 **FIX 2** — distinguish candidate rejection from failed verification | **Comparison 1:** <img width="1920" height="1080" alt="before-v7-po-candidate-rejection" src="https://github.com/user-attachments/assets/faaa8eea-f712-4805-ba9c-c752ea6c30d0" />
+` | <img width="1920" height="1080" alt="after-v11-po-candidate-rejection" src="https://github.com/user-attachments/assets/c1181406-ae28-45ee-8281-4cc927c2fe74" />
 ` | Rejection remains On Hold, no verification falsely recorded. **Accepted** |
-| V8.1 review of draft actions;  navigation objectives | **Comparison 2:** p.216, `<img width="1920" height="1080" alt="before-v7-saved-po-investigation" src="https://github.com/user-attachments/assets/451cecbe-8906-42ee-af91-9e3db8a30d59" />
-` | p.235, `<img width="1920" height="1080" alt="after-v11-saved-po-investigation" src="https://github.com/user-attachments/assets/421584c0-a1a0-4bff-b405-0dd10108e28e" />
+| V8.1 review of draft actions;  navigation objectives | **Comparison 2:** <img width="1920" height="1080" alt="before-v7-saved-po-investigation" src="https://github.com/user-attachments/assets/451cecbe-8906-42ee-af91-9e3db8a30d59" />
+` | <img width="1920" height="1080" alt="after-v11-saved-po-investigation" src="https://github.com/user-attachments/assets/421584c0-a1a0-4bff-b405-0dd10108e28e" />
 ` | PO search and clarification actions remain available. **Accepted** |
-| V8.1 **FIX 3** — original DO evidence and proposed quantity correction | **Comparison 3:** p.432, `<img width="1920" height="1080" alt="before-v7-quantity-correction" src="https://github.com/user-attachments/assets/3e2f0348-0aaa-48bd-9feb-8db0b67e3713" />
-` | p.460, `<img width="1920" height="1080" alt="after-v11-quantity-correction" src="https://github.com/user-attachments/assets/bb9bf372-ed45-43f9-aa90-29bb0129353c" />
+| V8.1 **FIX 3** — original DO evidence and proposed quantity correction | **Comparison 3:** <img width="1920" height="1080" alt="before-v7-quantity-correction" src="https://github.com/user-attachments/assets/3e2f0348-0aaa-48bd-9feb-8db0b67e3713" />
+` | <img width="1920" height="1080" alt="after-v11-quantity-correction" src="https://github.com/user-attachments/assets/bb9bf372-ed45-43f9-aa90-29bb0129353c" />
 ` | Retain original 30 m, require evidence, remain On Hold. **Rejected earlier acceptance** |
-| 13-change prompt's six checks and context-sensitive duplicate evidence | **Comparison 4:** p.409, `<img width="1920" height="1080" alt="before-v7-duplicate-evidence" src="https://github.com/user-attachments/assets/42a57c35-9750-4786-aa79-43f53d9221da" />
-` | p.435, `<img width="1920" height="1080" alt="after-v11-duplicate-evidence" src="https://github.com/user-attachments/assets/531990a5-2c49-440b-9f55-7b198422e342" />
+| 13-change prompt's six checks and context-sensitive duplicate evidence | **Comparison 4:** <img width="1920" height="1080" alt="before-v7-duplicate-evidence" src="https://github.com/user-attachments/assets/42a57c35-9750-4786-aa79-43f53d9221da" />
+` | <img width="1920" height="1080" alt="after-v11-duplicate-evidence" src="https://github.com/user-attachments/assets/531990a5-2c49-440b-9f55-7b198422e342" />
 ` | Separate evidence alternatives; check 60 m excess. **Modified** |
 
 The actual **image pairs appear directly above in Section 12.2**. Links in this table use their exact screenshot basenames for traceability;

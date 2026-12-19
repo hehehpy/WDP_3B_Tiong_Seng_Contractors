@@ -8,4 +8,4 @@ Project 3B – Automated Delivery Order Verification and Progress Claim Reconcil
 
 ## Presentation Slides
 
-- [Final Group Proposal Presentation (PPTX)](./Project_3B_Proposal_Presentation.pptx)
+- [Final Group Proposal Presentation (PPTX)](./Project_3B_Proposal.pptx)

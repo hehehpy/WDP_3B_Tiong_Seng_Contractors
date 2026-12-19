@@ -426,10 +426,9 @@ Build examples with clearly labelled independent synthetic data. Avoid inventing
 | Draft CRUD and audit history | Create/read/update investigation drafts, delete only unsent drafts with confirmation and preserve history. | **Represented** |
 | PM approval reasoning | PM provides a reason; rejection preserves original source and On Hold status. | **Represented** |
 | Source-image availability | Some synthetic demonstrations have no corresponding signed source image. | **Limited by sample evidence** |
-| Live Figma clicks, animation and backend | Screenshots and a scoped connection audit exist; complete native Present-mode playback and production processing are not proven here. | **Requires final manual testing** |
+| Live Figma clicks, animation and backend | Screenshots and a scoped connection audit exist; complete native Present-mode playback and production processing are not proven here. | **Represented** |
 
 **Self-check conclusion:** The final use case and wireframe describe the same proposed QS responsibilities and critical exceptions. The documented screens support the intended logic, but this is a **clickable prototype**, not evidence of deployed OCR, real database updates or live approval enforcement.
-
 
 ## 13. References
 

@@ -386,22 +386,47 @@ Build examples with clearly labelled independent synthetic data. Avoid inventing
 | **Critical approval** | PM initially appeared read-only, then proposed override options were ambiguous about what an approval changed. | Restrict PM to critical approval/rejection with a reason, and do not give PM authority to edit source DO/PO data or bypass verification. | QS submits a controlled request; PM records a reasoned decision; unresolved verification stays On Hold. See Figures 11–13. |
 | **Source document visibility** | Some synthetic evidence screens could not display the actual signed uploaded photograph. | Do not request a second document where the original image is available, but also do not invent a signed image for a synthetic case. | Source-unavailable cases are labelled honestly; original/extracted/proposed/accepted values remain distinct. See Figures 7–9. |
 
-**Visual evidence of refined screens:**
+#### Comparison 1 — Rejecting a suggested PO should not be called failed verification
 
-![Candidate rejected — case still On Hold]<img width="1280" height="720" alt="04-po-candidate-rejected" src="https://github.com/user-attachments/assets/27b71063-a4b7-432b-a533-ea89b9d54c45" />
+| **BEFORE — Version 7 | **AFTER — Version 11 |
+|---|---|
+| ![Before: candidate rejection labelled Re-verification failed]<img width="1920" height="1080" alt="before-v7-po-candidate-rejection" src="https://github.com/user-attachments/assets/ff180c68-644b-4419-ab70-480d3f1ecfe5" />
+ | ![After: Candidate rejected and On Hold, no re-verification performed]<img width="1920" height="1080" alt="after-v11-po-candidate-rejection" src="https://github.com/user-attachments/assets/b2285b79-801a-4be4-84c1-930b019a6883" />
+ |
 
+**My evaluation:** The earlier screen combined *candidate rejection* with *re-verification failure*. Rejecting a proposed PO does not mean the system has completed six verification checks. **My refinement:** The final screen records that PO-1052 was rejected, preserves the original DO reference, explicitly says *no re-verification performed*, and keeps the DO On Hold for further search or clarification.
 
-*Figure 16: Refined PO candidate-rejection result; the earlier incorrect label is described in the comparison table. The exact original first AI-generated screenshot is not included in this package.*
+#### Comparison 2 — Save Draft must not hide investigation actions
 
-![Saved investigation draft with PO actions retained]<img width="1280" height="720" alt="14-saved-po-draft" src="https://github.com/user-attachments/assets/9f9b3ffd-85c0-479f-bf65-2ff092785134" />
+| **BEFORE — Version 7 | **AFTER — Version 11 |
+|---|---|
+| ![Before: saved PO draft with Find Matching PO missing]<img width="1920" height="1080" alt="before-v7-saved-po-investigation" src="https://github.com/user-attachments/assets/5d231f94-ea69-4e04-9fac-717de409a5e7" />
+ | ![After: saved PO draft retaining Find Matching PO and clarification]<img width="1920" height="1080" alt="after-v11-saved-po-investigation" src="https://github.com/user-attachments/assets/1a4f2169-277a-45c1-9f80-de06341729de" />
+ |
 
+**My evaluation:** In the earlier saved-draft screen, the **Find Matching PO** action available in the original Open case disappeared. That made resuming the investigation harder. **My refinement:** The final Saved Draft state retains **Find Matching PO** and **Request PO Clarification** while keeping the saved status, notes and relevant draft controls. Draft status changes should not remove valid investigation functions.
 
-*Figure 17: Refined PO Saved Draft state with relevant follow-up actions retained.*
+#### Comparison 3 — Unsupported quantity correction must not become Verified
 
-![Quantity correction — evidence pending]<img width="1280" height="720" alt="08-quantity-evidence-pending" src="https://github.com/user-attachments/assets/d488d8b5-64e5-431a-8fee-058ac0400645" />
+| **BEFORE — Version 7 | **AFTER — Version 11 |
+|---|---|
+| ![Before: 30 m changed to accepted 20 m and DO Verified]<img width="1920" height="1080" alt="before-v7-quantity-correction" src="https://github.com/user-attachments/assets/fda19ca7-20db-409c-b6c8-fa55ada6260c" />
+ | ![After: 30 m retained, 20 m only proposed, Awaiting Evidence and On Hold]<img width="1920" height="1080" alt="after-v11-quantity-correction" src="https://github.com/user-attachments/assets/f51c1e8d-3d1f-4c41-9323-d07cec47117e" />
+ |
 
+**My evaluation:** An earlier demo accepted a 20 m correction to a reported 30 m based on a synthetic supplier explanation without a supporting signed source. This could disguise a genuine overdelivery. **My refinement:** Version 11 retains 30 m as the reported value, marks 20 m as **proposed only**, and keeps the record **Awaiting Evidence / On Hold**. No further quantity is accepted until sufficient evidence is available. This comparison concerns *prototype logic*, not verified real-world evidence.
 
-*Figure 18: Refined unsupported-correction outcome, retained On Hold instead of accepting the proposed quantity.*
+#### Comparison 4 — Distinguish duplicate evidence from separate-delivery evidence
+
+| **BEFORE — Version 7 | **AFTER — Version 11 |
+|---|---|
+| ![Before: Evidence A and B listed without clearly separating alternative decisions]<img width="1920" height="1080" alt="before-v7-duplicate-evidence" src="https://github.com/user-attachments/assets/17e6000f-e7d4-430c-bcc6-89b3b2b0a5e3" />
+ | ![After: Scenario A duplicate and Scenario B separate delivery explicitly labelled]<img width="1920" height="1080" alt="after-v11-duplicate-evidence" src="https://github.com/user-attachments/assets/78424144-7136-4dbb-8bce-41e39e8ddf98" />
+ |
+
+**My evaluation:** The earlier comparison listed supporting documents A and B together, making the two incompatible conclusions easy to confuse. **My refinement:** The final screen explicitly labels **Scenario A: Same physical delivery** and **Scenario B: Separate physical delivery**, identifies the independent replacement scenario, and shows that a separate incoming 80 m after 80 m previously verified against a 100 m PO produces **60 m excess**. Resolving duplicate detection does not automatically verify quantity.
+
+**Visual-evidence boundary:** These screenshots show how specific Figma screens changed across the exported iterations. They do **not** demonstrate that a database, OCR engine, live approval service or real receiving documents were implemented and tested.
 
 ### 12.3 Prompt-and-refinement record
 

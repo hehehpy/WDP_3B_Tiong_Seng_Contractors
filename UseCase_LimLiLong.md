@@ -344,8 +344,6 @@ Use the actors, steps, rules and exceptions above as the structured requirements
 
 Build examples with clearly labelled independent synthetic data. Avoid inventing a signed source, client approval threshold, quantity tolerance, dynamic claim update or automatic messaging. Wire actions to their corresponding states and keep legitimate alternative outcomes.
 
-This is the current refined structured specification. It is not presented as the exact historical first AI prompt.
-
 ## 11. Acceptance and traceability checks
 
 | ID | Scenario | Expected result | V11 evidence |
@@ -365,17 +363,75 @@ This is the current refined structured specification. It is not presented as the
 
 **Evidence and testing status:** The embedded images and cited PDF pages show represented prototype states, not user acceptance test results or proof of production features. The Version 11 read-only audit contains 122 scoped frames, 873 connected layers, zero missing destination IDs and three intentionally archived histories. The audit filter excludes some return/re-delivery and prototype-test frames. Separate native patch reports confirmed their added reaction readbacks. Native Present-mode end-to-end playback and real runtime tests have not been independently demonstrated here; the student must rehearse the click paths and record results.
 
-## 12. AI collaboration and critical refinement
+## 12. AI collaboration, refinement, self-check
 
-**AI tool:** ChatGPT assisted analysis and drafting of the use case, critique of Figma flows, generation of targeted Figma development plugins and interpretation of the native audit reports. Figma was used for the editable prototype and native plugin execution.
-| Earlier issue / AI suggestion | Critical refinement made in Version 11 | Reason |
+### 12.1 Tools used and boundaries of AI assistance
+
+| Tool or source | How it was used | My evaluation and responsibility |
 |---|---|---|
-| Reference matching and candidate rejection were conflated with failed verification. | Search and comparison separated; rejection remains On Hold and has its own history. | Avoids falsely implying checks were performed. |
-| Synthetic 30 m to 20 m correction appeared verified without sufficient evidence. | Retained the reported 30 m and marked evidence pending; proposed value is not accepted. | Protects original data and prevents claim inflation. |
-| Duplicate scenarios could be interpreted as simultaneous evidence. | Explicit alternative scenarios and 60 m excess calculation. | Prevents double-counting. |
-| PM was read-only in the earlier draft, although critical exceptions needed controlled review. | Added assigned critical approval/rejection with a reason; aligned Member 5 wording. | Separates approval authority from source editing and actual verification. |
-| Saved-draft variants lost essential actions, and some buttons had broken links. | Restored relevant actions, aligned spacing, checked reaction destinations, and isolated demo-only navigation. | Reduces rework and preserves user context. |
-| Original photographs were unavailable in synthetic cases. | Clearly labelled source unavailable and reference samples as reference only. | Prevents evidence fabrication. |
+| **ChatGPT (AI assistant)** | Helped draft and organise the use case and user journey; reviewed business logic; suggested screen flows, button labels, prototype patch prompts and test cases. | I compared suggestions against the Tiong Seng project brief, client notes and Figma screens. I did not accept suggestions that silently changed original quantities, treated candidate rejection as completed verification or removed necessary draft actions. |
+| **Figma (design/prototype tool)** | Hosted the editable Member 3 frames and the clickable QS/PM workflows. | I reviewed the rendered frames, requested specific revisions and examined exported prototype-connection audits. This does not establish working production software. |
+| **PDF exports and Figma connection JSON (review evidence)** | Used to compare screens and inspect intended prototype navigation and state transitions. | Read-only audit results cannot prove every live click path or backend rule; native Present-mode testing is still a separate check. |
+
+**AI-assisted sections:** The workflow descriptions, alternative/exception flows, user journey, structured design specification and prototype critiques were drafted or reviewed with ChatGPT. The business decisions and corrections below reflect questions and objections raised during the design-review process. Client requirements are based on the referenced project materials, not inferred from ChatGPT.
+
+### 12.2 Earlier AI-assisted draft compared with the student-refined version
+
+| Design topic | Earlier AI-assisted iteration / problem found | My evaluation and requested change | Refined Version 11 result |
+|---|---|---|---|
+| **Rejecting a suggested PO** | Reject Candidate led to a **Re-verification Failed** state, implying that verification had been performed. | Rejection only means the proposed PO association was not accepted; it must not imply the six checks ran. | A separate **Candidate Rejected** outcome retains **On Hold** status and offers another search or clarification. See Figure 4. |
+| **Investigation draft** | On the PO and duplicate screens, relevant actions (for example Find Matching PO or review actions) disappeared after **Save Draft**; the separate Edit Notes control added unnecessary steps. | A draft must preserve ongoing investigation actions; editing notes should be straightforward. | Saved/updated variants preserve contextual actions and expose appropriate draft controls. See Figure 14 and the draft lifecycle A8. |
+| **Quantity correction evidence** | A synthetic supplier statement was used to change an original **30 m** to **20 m** and mark the DO Verified. | A statement alone does not establish that the signed delivery quantity was wrong. Preserve source values and do not correct figures merely to fit the PO. | The proposed correction remains **Awaiting Evidence / On Hold** rather than becoming an accepted quantity. See Figures 7–8. |
+| **Possible duplicate vs separate delivery** | Alternative evidence and decisions were shown too closely together, risking the impression that both described one delivery. | Clearly distinguish the two cases and continue checking cumulative quantity after clearing a duplicate warning. | Duplicate exclusion adds **0 m**. A separate 80 m delivery after 80 m previously verified against a 100 m PO creates **60 m excess** and stays On Hold. See Figures 5–6. |
+| **Critical approval** | PM initially appeared read-only, then proposed override options were ambiguous about what an approval changed. | Restrict PM to critical approval/rejection with a reason, and do not give PM authority to edit source DO/PO data or bypass verification. | QS submits a controlled request; PM records a reasoned decision; unresolved verification stays On Hold. See Figures 11–13. |
+| **Source document visibility** | Some synthetic evidence screens could not display the actual signed uploaded photograph. | Do not request a second document where the original image is available, but also do not invent a signed image for a synthetic case. | Source-unavailable cases are labelled honestly; original/extracted/proposed/accepted values remain distinct. See Figures 7–9. |
+
+**Visual evidence of refined screens:**
+
+![Candidate rejected — case still On Hold]<img width="1280" height="720" alt="04-po-candidate-rejected" src="https://github.com/user-attachments/assets/27b71063-a4b7-432b-a533-ea89b9d54c45" />
+
+
+*Figure 16: Refined PO candidate-rejection result; the earlier incorrect label is described in the comparison table. The exact original first AI-generated screenshot is not included in this package.*
+
+![Saved investigation draft with PO actions retained]<img width="1280" height="720" alt="14-saved-po-draft" src="https://github.com/user-attachments/assets/9f9b3ffd-85c0-479f-bf65-2ff092785134" />
+
+
+*Figure 17: Refined PO Saved Draft state with relevant follow-up actions retained.*
+
+![Quantity correction — evidence pending]<img width="1280" height="720" alt="08-quantity-evidence-pending" src="https://github.com/user-attachments/assets/d488d8b5-64e5-431a-8fee-058ac0400645" />
+
+
+*Figure 18: Refined unsupported-correction outcome, retained On Hold instead of accepting the proposed quantity.*
+
+### 12.3 Prompt-and-refinement record (traceable excerpts)
+
+The excerpts below are from the recorded design-review conversation and the preserved targeted Figma patch specification. They are representative instructions and revision requests, **not fabricated claims about an unavailable first-generation prompt**.
+
+| Stage | Recorded design input / prompt excerpt | What was examined and changed | Result or limit |
+|---|---|---|---|
+| **Review the interface before changing it** | User instruction: **"understand how each button is connect and what each frame is for"** and assess the screens from the QS perspective. | Inspected button purpose, redundant demo shortcuts, draft variants, navigation and prototype destinations before requesting changes. | Clarified action hierarchy; saved-draft actions and appropriate return paths remained accessible. |
+| **Targeted V8.1 patch** | Preserved V8.1 patch excerpts: **"No re-verification occurs merely because QS rejects a candidate."** and **"Verify the `Find Matching PO` and `Request PO Clarification` actions remain available"** on PO investigation variants (see the retained `Member3_V8_1_Targeted_Figma_Patch.md` development artifact). | Compared earlier incorrect states with intended PO rejection and saved-draft behaviours. | Version 11 includes independent candidate rejection, continued On Hold and consistent draft actions. |
+| **Quantity evidence challenge** | User requested that the uploaded DO photograph be shown beside the extracted value so QS can cross-check it, instead of immediately requesting another document. | Evaluated whether the original signed quantity or OCR extraction was actually incorrect; distinguished a recording mistake from genuine excess. | Updated the design to avoid unsupported acceptance. Where the original photo is unavailable in synthetic data, the screen states this limitation. |
+| **Duplicate and PM-approval clarification** | User questioned why duplicate overrides all needed PM approval and why a proposed change from 80 m to 90 m appeared without context. | Separated routine duplicate confirmation/document replacement from material changes to a previously verified DO. | QS resolves routine cases; significant verified-record changes require a supported proposal and PM decision. |
+| **Final V10.1 correction** | Targeted review identified rejection screens with approval-specific wording and a return/re-delivery flow showing only pending evidence. | Requested rejection-specific messages and a clearly hypothetical supported-evidence branch without inventing client rules. | Version 11 shows corrected PM rejection text and distinct return/re-delivery example states. |
+
+
+### 12.4 Self-check of the refined design
+
+| Check | Findings in the Version 11 wireframe | Status |
+|---|---|---|
+| Actors and permissions | QS investigates; PM makes narrowly scoped critical decisions; source DO/PO records cannot be edited by PM through this flow. | **Represented** |
+| Automatic checks | PO association, supplier, material, unit, cumulative quantity and duplicate detection are defined. | **Represented in use case / screens** |
+| Missing or wrong PO | Search, candidate comparison, confirmation/rejection and On Hold recovery included. | **Represented** |
+| Duplicate vs separate delivery | Duplicate excluded; separate delivery rechecked for 60 m excess. | **Represented** |
+| Unverified correction | Unsupported 30 m → 20 m does not become Verified. | **Represented** |
+| Draft CRUD and audit history | Create/read/update investigation drafts, delete only unsent drafts with confirmation and preserve history. | **Represented** |
+| PM approval reasoning | PM provides a reason; rejection preserves original source and On Hold status. | **Represented** |
+| Source-image availability | Some synthetic demonstrations have no corresponding signed source image. | **Limited by sample evidence** |
+| Live Figma clicks, animation and backend | Screenshots and a scoped connection audit exist; complete native Present-mode playback and production processing are not proven here. | **Requires final manual testing** |
+
+**Self-check conclusion:** The final use case and wireframe describe the same proposed QS responsibilities and critical exceptions. The documented screens support the intended logic, but this is a **clickable prototype**, not evidence of deployed OCR, real database updates or live approval enforcement.
+
 
 ## 13. References
 
